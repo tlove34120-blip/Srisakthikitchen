@@ -545,40 +545,84 @@ footer {
   </div>
 </section>
 
-<!-- SRI SAKTHI KITCHEN LOCATION -->
+<!-- PREMIUM SRI SAKTHI KITCHEN LOCATION -->
 <section id="location" class="ss-location">
-  <div class="ss-location-content">
-    <span class="ss-location-tag">FIND US</span>
+  <div class="ss-location-inner">
 
-    <h2>Visit Sri Sakthi Kitchen</h2>
+    <div class="ss-location-copy">
+      <span class="ss-location-eyebrow">
+        <span class="ss-location-line"></span>
+        FIND OUR LOCATION
+        <span class="ss-location-line"></span>
+      </span>
 
-    <p>
-      Find our location in Perundurai, Erode.
-      Scan the QR code or open Google Maps for directions.
-    </p>
+      <h2>
+        Come & Experience
+        <span>Sri Sakthi Kitchen</span>
+      </h2>
 
-    <a
-      href="https://maps.app.goo.gl/TNy22cBLxWBtxN8M7"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="ss-map-button"
-    >
-      📍 Get Directions
-    </a>
+      <p class="ss-location-description">
+        Authentic South Indian catering with homemade taste
+        and premium quality. Visit us and discover our location.
+      </p>
 
-    <div class="ss-qr-card">
-      <img
-        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=https%3A%2F%2Fmaps.app.goo.gl%2FTNy22cBLxWBtxN8M7"
-        alt="Sri Sakthi Kitchen Google Maps Location QR Code"
-        width="220"
-        height="220"
-      />
+      <div class="ss-location-address">
+        <span class="ss-location-pin">✦</span>
+        <div>
+          <strong>OUR LOCATION</strong>
+          <p>Perundurai, Erode, Tamil Nadu</p>
+        </div>
+      </div>
 
-      <h3>Scan to Find Our Location</h3>
-      <p>Open your camera and scan this QR code.</p>
+      <a
+        href="https://maps.app.goo.gl/TNy22cBLxWBtxN8M7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ss-location-button"
+      >
+        <span>⌖</span>
+        GET DIRECTIONS
+        <span class="ss-button-arrow">↗</span>
+      </a>
+
+      <div class="ss-location-note">
+        <span>✦</span>
+        We look forward to serving you
+      </div>
     </div>
+
+    <div class="ss-location-visual">
+      <div class="ss-qr-frame">
+        <div class="ss-qr-top">
+          <span>VISIT US</span>
+          <span class="ss-qr-star">✦</span>
+        </div>
+
+        <div class="ss-qr-image-wrap">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=https%3A%2F%2Fmaps.app.goo.gl%2FTNy22cBLxWBtxN8M7"
+            alt="Scan to open Sri Sakthi Kitchen location in Google Maps"
+            width="260"
+            height="260"
+            loading="lazy"
+          />
+        </div>
+
+        <h3>SCAN & VISIT US</h3>
+        <p>Scan this QR code to find our location on Google Maps.</p>
+
+        <div class="ss-qr-footer">
+          <span> SRI SAKTHI KITCHEN </span>
+          <span>PERUNDURAI • ERODE</span>
+        </div>
+      </div>
+
+      <div class="ss-location-decoration">✦</div>
+    </div>
+
   </div>
 </section>
+
 
 <section id="contact" class="contact">
   <h2>Contact Us</h2>
@@ -697,6 +741,304 @@ footer {
 @media (max-width: 600px) {
   .ss-location {
     padding: 60px 15px;
+  }
+}
+
+/* =====================================
+   SRI SAKTHI KITCHEN - PREMIUM LOCATION
+===================================== */
+
+#location.ss-location {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 100px 24px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(180, 126, 43, 0.13), transparent 45%),
+    radial-gradient(ellipse at 85% 45%, rgba(197, 155, 75, 0.10), transparent 40%),
+    linear-gradient(135deg, #090909, #17120d 55%, #090909);
+  color: #f8f2e8;
+}
+
+#location.ss-location::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(207, 169, 95, 0.13);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ss-location-inner {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.ss-location-copy {
+  text-align: left;
+}
+
+.ss-location-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d8b46b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.ss-location-line {
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: #c9a052;
+}
+
+.ss-location-copy h2 {
+  margin: 0 0 22px;
+  color: #fff8e9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 57px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.ss-location-copy h2 span {
+  display: block;
+  color: #d9b46b;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.ss-location-description {
+  max-width: 490px;
+  color: #c5bdb0;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0 0 30px;
+}
+
+.ss-location-address {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 18px 20px;
+  max-width: 420px;
+  border-left: 2px solid #c9a052;
+  background: rgba(255, 255, 255, 0.045);
+  margin-bottom: 28px;
+}
+
+.ss-location-pin {
+  color: #e2bd72;
+  font-size: 30px;
+}
+
+.ss-location-address strong {
+  display: block;
+  color: #d9b46b;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.ss-location-address p {
+  color: #eee5d6;
+  font-size: 14px;
+  margin: 0;
+}
+
+.ss-location-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 16px 25px;
+  border: 1px solid #e3c17c;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #e8c77f, #b7863c);
+  color: #171008 !important;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-decoration: none !important;
+  box-shadow: 0 8px 25px rgba(196, 145, 57, 0.17);
+  transition: all 0.3s ease;
+}
+
+.ss-location-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(196, 145, 57, 0.32);
+  background: linear-gradient(135deg, #f4d99b, #c99b50);
+}
+
+.ss-location-button > span {
+  font-size: 19px;
+}
+
+.ss-button-arrow {
+  margin-left: 8px;
+}
+
+.ss-location-note {
+  margin-top: 24px;
+  color: #9f9585;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.ss-location-note span {
+  color: #d9b46b;
+  margin-right: 8px;
+}
+
+.ss-location-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ss-qr-frame {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+  background: linear-gradient(145deg, #fffdf7, #eee4d2);
+  border: 2px solid #c9a052;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 8px rgba(201, 160, 82, 0.07),
+    0 25px 65px rgba(0, 0, 0, 0.55);
+}
+
+.ss-qr-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #76501d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.ss-qr-star {
+  color: #bd8c3c;
+  font-size: 20px;
+}
+
+.ss-qr-image-wrap {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e0d3b9;
+}
+
+.ss-qr-image-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: auto;
+}
+
+.ss-qr-frame h3 {
+  color: #5e411c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  margin: 20px 0 8px;
+  letter-spacing: 1px;
+}
+
+.ss-qr-frame > p {
+  color: #746958;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.ss-qr-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 15px;
+  border-top: 1px solid #d8c7a7;
+  color: #8a682f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ss-qr-footer span:last-child {
+  color: #9c9589;
+  font-size: 8px;
+}
+
+.ss-location-decoration {
+  position: absolute;
+  top: -35px;
+  right: -10px;
+  color: rgba(218, 180, 107, 0.35);
+  font-size: 55px;
+  pointer-events: none;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  #location.ss-location {
+    padding: 75px 22px;
+  }
+
+  .ss-location-inner {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .ss-location-copy {
+    text-align: center;
+  }
+
+  .ss-location-eyebrow {
+    justify-content: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .ss-location-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ss-location-address {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .ss-location-note {
+    text-align: center;
+  }
+
+  .ss-qr-frame {
+    max-width: 320px;
+  }
+
+  .ss-location-decoration {
+    right: 0;
   }
 }
 
