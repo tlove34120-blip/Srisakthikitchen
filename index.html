@@ -545,6 +545,41 @@ footer {
   </div>
 </section>
 
+<!-- SRI SAKTHI KITCHEN LOCATION -->
+<section id="location" class="ss-location">
+  <div class="ss-location-content">
+    <span class="ss-location-tag">FIND US</span>
+
+    <h2>Visit Sri Sakthi Kitchen</h2>
+
+    <p>
+      Find our location in Perundurai, Erode.
+      Scan the QR code or open Google Maps for directions.
+    </p>
+
+    <a
+      href="https://maps.app.goo.gl/TNy22cBLxWBtxN8M7"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="ss-map-button"
+    >
+      📍 Get Directions
+    </a>
+
+    <div class="ss-qr-card">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=https%3A%2F%2Fmaps.app.goo.gl%2FTNy22cBLxWBtxN8M7"
+        alt="Sri Sakthi Kitchen Google Maps Location QR Code"
+        width="220"
+        height="220"
+      />
+
+      <h3>Scan to Find Our Location</h3>
+      <p>Open your camera and scan this QR code.</p>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <h2>Contact Us</h2>
 
@@ -582,3 +617,92 @@ footer {
 </a>
 </body>
 </html>
+
+/* SRI SAKTHI KITCHEN LOCATION */
+.ss-location {
+  padding: 90px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #100d0a, #24180d, #100d0a);
+  color: #fff;
+}
+
+.ss-location-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.ss-location-tag {
+  color: #d6ad55;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.ss-location h2 {
+  color: #e4bd69;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 15px 0;
+}
+
+.ss-location p {
+  color: #ddd;
+  line-height: 1.7;
+}
+
+.ss-map-button {
+  display: inline-block;
+  margin: 20px 0 30px;
+  padding: 13px 28px;
+  background: linear-gradient(135deg, #e6c477, #b88732);
+  color: #160f08;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+}
+
+.ss-map-button:hover {
+  transform: translateY(-3px);
+}
+
+.ss-qr-card {
+  display: inline-block;
+  background: #fff;
+  color: #21170d;
+  padding: 22px;
+  border-radius: 18px;
+  max-width: 280px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+.ss-qr-card img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  margin: auto;
+}
+
+.ss-qr-card h3 {
+  color: #7d541c;
+  margin: 15px 0 5px;
+}
+
+.ss-qr-card p {
+  color: #555;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .ss-location {
+    padding: 60px 15px;
+  }
+}
+
+
+
+
+
+
+
