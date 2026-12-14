@@ -365,7 +365,44 @@ footer {
 
 .logo-icon strong {
     font-size: 21px;
-}}</style>
+}}
+/* === SRI SAKTHI KONGU 3D EXPERIENCE === */
+#ss3d{background:radial-gradient(ellipse at 50% 35%,#49301d 0%,#21140e 52%,#100b08 100%);padding:78px 6%;overflow:hidden}
+.ss3d-head{max-width:850px;margin:0 auto 28px;text-align:center}
+.ss3d-eyebrow{font-size:11px;letter-spacing:3px;color:#d7b45b;font-weight:700}
+.ss3d-head h2{font:700 clamp(30px,4vw,48px) Georgia,serif;margin:9px 0;color:#e6c77e}
+.ss3d-head p{color:#d8c6ae;font-size:14px}
+.ss3d-stage{max-width:1180px;margin:auto;position:relative;border:1px solid #b58a4b88;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at center,#68421f,#26170f 65%,#130c08);box-shadow:0 24px 65px #0009}
+#ss3dCanvas{display:block;width:100%;height:570px;touch-action:pan-y;cursor:grab}
+#ss3dCanvas:active{cursor:grabbing}
+.ss3d-hud{position:absolute;top:18px;left:20px;z-index:2;pointer-events:none}
+.ss3d-hud b{display:block;color:#f3dca9;font:700 18px Georgia,serif}
+.ss3d-hud small{color:#c9a875;letter-spacing:1.5px;font-size:9px}
+.ss3d-actions{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:3}
+.ss3d-actions button,.ss3d-close{border:1px solid #d7b45b;background:#21140d;color:#f3dca9;padding:10px 13px;border-radius:30px;font-weight:700;font-size:10px;cursor:pointer}
+.ss3d-actions button:hover,.ss3d-close:hover{background:#d7b45b;color:#17100a}
+.ss3d-foot{padding:12px 18px;background:#160e09;color:#cdb99c;font-size:10px;display:flex;justify-content:space-between;gap:12px}
+.ss3d-detail{max-width:1180px;margin:16px auto 0;padding:18px 22px;border:1px solid #956a38;background:#24170f;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ss3d-detail h3{color:#f0d29a;font:700 22px Georgia,serif;margin-bottom:4px}
+.ss3d-detail p{color:#d0b99a;font-size:12px}
+.ss3d-dishes{max-width:1180px;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ss3d-dishes button{background:#21140e;border:1px solid #79532e;color:#f1ddbd;text-align:left;padding:13px;border-radius:8px;cursor:pointer}
+.ss3d-dishes button.active,.ss3d-dishes button:hover{border-color:#e4c16e;background:#3b2819}
+.ss3d-dishes small{display:block;color:#c99c59;font-size:9px;letter-spacing:1px}
+.ss3d-dishes strong{font:600 13px Georgia,serif}
+.ss3d-gallery{background:#120c09;padding:72px 6%}
+.ss3d-gallery-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ss3d-media{height:235px;position:relative;overflow:hidden;border:1px solid #9b713e66;border-radius:10px;background:#29190f}
+.ss3d-media.wide{grid-column:span 2}
+.ss3d-media img,.ss3d-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ss3d-media:hover img{transform:scale(1.06)}
+.ss3d-media span{position:absolute;bottom:13px;left:15px;color:white;font:600 16px Georgia,serif;text-shadow:0 2px 5px #000;z-index:2}
+.ss3d-caption{max-width:1180px;margin:12px auto 0;color:#a99580;font-size:10px}
+@media(max-width:800px){#ss3dCanvas{height:450px}.ss3d-dishes{grid-template-columns:repeat(2,1fr)}.ss3d-gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#ss3d{padding:58px 4%}#ss3dCanvas{height:365px}.ss3d-actions{top:auto;bottom:48px;right:9px}.ss3d-actions button{padding:8px 10px;font-size:9px}.ss3d-hud{top:12px;left:12px}.ss3d-detail{display:block;padding:15px}.ss3d-close{margin-top:12px}.ss3d-media{height:155px}.ss3d-media.wide{height:180px}.ss3d-gallery-grid{gap:8px}.ss3d-media span{font-size:12px;left:9px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){#ss3d *,#ss3d-gallery *{scroll-behavior:auto;animation:none!important;transition:none!important}}
+
+</style>
 </head>
 
 <body>
@@ -445,6 +482,40 @@ footer {
     <a href="#contact" class="btn">Get Catering Quote</a>
   </div>
 </div>
+
+
+<section id="ss3d">
+  <div class="ss3d-head"><div class="ss3d-eyebrow">A SIGNATURE EXPERIENCE FROM OUR KITCHEN</div><h2>Discover Kongu Flavours in 3D</h2><p>Lift the serving cloche, rotate the platter and select a traditional favourite to explore.</p></div>
+  <div class="ss3d-stage">
+    <div class="ss3d-hud"><b>Sri Sakthi Kitchen</b><small>INTERACTIVE SERVING TABLE</small></div>
+    <div class="ss3d-actions"><button id="ss3dCloche">OPEN CLOCHE</button><button id="ss3dReset">RESET VIEW</button></div>
+    <canvas id="ss3dCanvas" aria-label="Interactive three-dimensional Kongu food platter"></canvas>
+    <div class="ss3d-foot"><span>DRAG TO ROTATE · SELECT A DISH TO FOCUS</span><span id="ss3dStatus">CLOCHE CLOSED</span></div>
+  </div>
+  <div class="ss3d-detail" aria-live="polite"><div><h3 id="ss3dTitle">Kongu Signature Platter</h3><p id="ss3dDescription">A traditional-inspired serving presentation. Select a dish below or tap an item on the 3D platter.</p></div><button class="ss3d-close" id="ss3dClose">CLOSE FOCUS</button></div>
+  <div class="ss3d-dishes" id="ss3dDishButtons">
+    <button data-dish="0"><small>01 · MAIN COURSE</small><strong>Arisi Paruppu Sadam</strong></button>
+    <button data-dish="1"><small>02 · TRADITIONAL</small><strong>Ragi Kali</strong></button>
+    <button data-dish="2"><small>03 · CURRY</small><strong>Paruppu Urundai Kuzhambu</strong></button>
+    <button data-dish="3"><small>04 · COOLING</small><strong>Kambu Koozh</strong></button>
+    <button data-dish="4"><small>05 · SNACK</small><strong>Kuzhi Paniyaram</strong></button>
+    <button data-dish="5"><small>06 · SNACK</small><strong>Vazhaipoo Vadai</strong></button>
+    <button data-dish="6"><small>07 · SWEET</small><strong>Ellu Urundai</strong></button>
+    <button data-dish="7"><small>08 · SNACK</small><strong>Thenkuzhal Murukku</strong></button>
+  </div>
+  <p class="ss3d-caption">3D dishes are procedural visual models. Gallery images below are sample photography and must be replaced with genuine Sri Sakthi Kitchen photos before final promotion.</p>
+</section>
+<section class="ss3d-gallery" id="ss3d-gallery">
+  <div class="ss3d-head"><div class="ss3d-eyebrow">OUR FOOD · OUR OCCASIONS</div><h2>Food &amp; Catering Gallery</h2><p>A visual showcase of traditional food, service and special occasions.</p></div>
+  <div class="ss3d-gallery-grid">
+    <div class="ss3d-media wide"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Indian food spread"><span>Traditional food spread</span></div>
+    <div class="ss3d-media"><img loading="lazy" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Indian curry dishes"><span>Homemade flavours</span></div>
+    <div class="ss3d-media"><img loading="lazy" src="https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="South Indian food"><span>South Indian favourites</span></div>
+    <div class="ss3d-media"><img loading="lazy" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Indian snacks"><span>Snacks &amp; specialities</span></div>
+    <div class="ss3d-media"><video controls muted playsinline preload="none" poster="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&amp;fit=crop&amp;w=900&amp;q=80"><source src="https://videos.pexels.com/video-files/4253286/4253286-hd_1920_1080_25fps.mp4" type="video/mp4"></video><span>Food preparation video</span></div>
+  </div>
+  <p class="ss3d-caption">Sample stock photos and a sample stock video are used for layout demonstration; they are not footage from Sri Sakthi Kitchen.</p>
+</section>
 
 <section id="about">
   <h2>About Sri Sakthi Kitchen</h2>
@@ -659,6 +730,102 @@ footer {
   style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
   WhatsApp Order
 </a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js"></script>
+<script>
+(()=> {
+ const canvas=document.getElementById('ss3dCanvas'); if(!canvas||!window.THREE)return;
+ const T=THREE,scene=new T.Scene();scene.fog=new T.Fog(0x21140e,13,27);
+ const camera=new T.PerspectiveCamera(36,1,.1,80);camera.position.set(0,6.5,13);camera.lookAt(0,.4,0);
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+ scene.add(new T.HemisphereLight(0xffe8c8,0x382016,1.4));
+ const key=new T.DirectionalLight(0xffd28a,2.2);key.position.set(-4,9,6);key.castShadow=true;scene.add(key);
+ const fill=new T.PointLight(0xff9b4a,1.2,20);fill.position.set(5,4,-3);scene.add(fill);
+ const material=(c,r=.55,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const gold=material(0xb88942,.25,.72),silver=material(0xc5cbd0,.2,.88),leaf=material(0x315b2b,.8),leaf2=material(0x4d7d36,.8);
+ const root=new T.Group();scene.add(root);
+ function mesh(parent,geo,mat,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+ mesh(root,new T.CylinderGeometry(4.3,4.45,.32,80),material(0x3b2115),0,-.55,0);
+ mesh(root,new T.CylinderGeometry(4.15,4.15,.1,80),gold,0,-.34,0);
+ mesh(root,new T.CylinderGeometry(3.95,3.95,.05,80),leaf,0,-.25,0);
+ const leafShape=mesh(root,new T.SphereGeometry(1,40,20),leaf,0,-.18,0,3.55,.035,2.05);leafShape.rotation.x=-Math.PI/2;
+ const vein=mesh(root,new T.CylinderGeometry(.02,.035,6.9,8),leaf2,0,-.12,0);vein.rotation.z=Math.PI/2;
+ for(let i=0;i<48;i++){const a=i*Math.PI*2/48;mesh(root,new T.SphereGeometry(.035,8,8),gold,4.1*Math.cos(a),-.23,4.1*Math.sin(a));}
+ const dishes=[];
+ const defs=[
+ ['Arisi Paruppu Sadam','A comforting Kongu-style rice and lentil preparation.','rice'],
+ ['Ragi Kali','A traditional finger-millet preparation served with kuzhambu.','ragi'],
+ ['Paruppu Urundai Kuzhambu','Lentil dumplings in a flavourful tamarind-based kuzhambu.','curry'],
+ ['Kambu Koozh','A traditional pearl-millet preparation with a rustic character.','koozh'],
+ ['Kuzhi Paniyaram','Golden savoury bites with a soft centre.','pani'],
+ ['Vazhaipoo Vadai','Crisp fritters made with banana blossom and lentils.','vadai'],
+ ['Ellu Urundai','Sesame and jaggery sweet balls with a toasted flavour.','sweet'],
+ ['Thenkuzhal Murukku','A crunchy South Indian rice-flour spiral snack.','murukku']
+ ];
+ const pos=[[-2.55,-1.15],[-.9,-2.15],[.95,-2.05],[2.55,-1.05],[-2.65,1.2],[-.9,2],[1,2],[2.65,1.15]];
+ function dish(i){
+  const [x,z]=pos[i],g=new T.Group();g.position.set(x,.02,z);root.add(g);
+  mesh(g,new T.CylinderGeometry(.69,.72,.09,32),silver,0,0,0);
+  mesh(g,new T.TorusGeometry(.63,.035,8,36),gold,0,.06,0).rotation.x=Math.PI/2;
+  const type=defs[i][2];
+  if(type==='rice'){
+   mesh(g,new T.SphereGeometry(.48,24,16),material(0xead9b5),0,.23,0,1.1,.65,.9);
+   for(let j=0;j<8;j++){let a=j*Math.PI/4;mesh(g,new T.SphereGeometry(.065,10,8),material(j%2?0x9d4c25:0x53743a),Math.cos(a)*.38,.23,Math.sin(a)*.38);}
+  }else if(type==='ragi'){
+   mesh(g,new T.SphereGeometry(.52,24,16),material(0x59402c,.95),0,.25,0,1,.82,1);
+   mesh(g,new T.SphereGeometry(.13,16,12),material(0x795a3e),.05,.67,.02,1,.5,1);
+  }else if(type==='curry'){
+   mesh(g,new T.CylinderGeometry(.52,.42,.2,32),silver,0,.08,0);
+   mesh(g,new T.CircleGeometry(.48,32),material(0x873b1d,.65),0,.19,0).rotation.x=-Math.PI/2;
+   for(let j=0;j<5;j++){let a=j*1.25;mesh(g,new T.SphereGeometry(.13,14,10),material(0xb97839),Math.cos(a)*.28,.23,Math.sin(a)*.28);}
+  }else if(type==='koozh'){
+   mesh(g,new T.CylinderGeometry(.53,.43,.25,32),silver,0,.1,0);
+   mesh(g,new T.CircleGeometry(.48,32),material(0xe1d3b4,.5),0,.24,0).rotation.x=-Math.PI/2;
+   for(let j=0;j<7;j++)mesh(g,new T.SphereGeometry(.025,8,8),leaf2,Math.sin(j*2)*.25,.25,Math.cos(j*2)*.25);
+  }else if(type==='pani'){
+   for(let j=0;j<7;j++){let a=j*Math.PI*2/7;mesh(g,new T.SphereGeometry(.17,16,12),material(j%2?0x9a4b1e:0xc47a32,.7),Math.cos(a)*.28,.18,Math.sin(a)*.28,1,.82,1);}
+  }else if(type==='vadai'){
+   for(let j=0;j<3;j++){let a=j*2.1,o=mesh(g,new T.TorusGeometry(.22,.12,10,24),material(0xa85a24,.8),Math.cos(a)*.22,.19,Math.sin(a)*.22);o.rotation.x=Math.PI/2;}
+  }else if(type==='sweet'){
+   for(let j=0;j<5;j++){let a=j*Math.PI*2/5;mesh(g,new T.SphereGeometry(.14,16,12),material(0x8b5a32),Math.cos(a)*.27,.18,Math.sin(a)*.27);}
+  }else{
+   for(let j=0;j<3;j++){let o=mesh(g,new T.TorusGeometry(.22+j*.1,.06,9,40),material(0xc78335,.78),0,.18+j*.06,0);o.rotation.x=Math.PI/2;}
+  }
+  dishes.push({g,baseY:.02});
+ }
+ defs.forEach((d,i)=>dish(i));
+ // Silver cloche: dome lifts on a pivot when opened.
+ const pivot=new T.Group();pivot.position.set(0,.08,0);root.add(pivot);
+ const dome=mesh(pivot,new T.SphereGeometry(1.68,48,28,0,Math.PI*2,0,Math.PI/2),silver,0,.05,0);dome.material.side=T.DoubleSide;
+ const rim=mesh(pivot,new T.TorusGeometry(1.68,.05,10,56),gold,0,.05,0);rim.rotation.x=Math.PI/2;
+ mesh(pivot,new T.CylinderGeometry(.15,.2,.12,20),material(0x555b60,.3,.8),0,1.72,0);
+ mesh(pivot,new T.SphereGeometry(.17,16,12),gold,0,1.84,0);
+ let opened=false,focus=-1,rot=0,drag=false,lastX=0,spin=0;
+ const status=document.getElementById('ss3dStatus'),clocheBtn=document.getElementById('ss3dCloche');
+ function setOpen(v){opened=v;clocheBtn.textContent=v?'CLOSE CLOCHE':'OPEN CLOCHE';status.textContent=v?'CLOCHE OPEN':'CLOCHE CLOSED';}
+ clocheBtn.onclick=()=>setOpen(!opened);
+ const title=document.getElementById('ss3dTitle'),desc=document.getElementById('ss3dDescription'),dishBtns=[...document.querySelectorAll('#ss3dDishButtons button')];
+ function focusDish(i){focus=i;title.textContent=i<0?'Kongu Signature Platter':defs[i][0];desc.textContent=i<0?'A traditional-inspired serving presentation. Select a dish below or tap an item on the 3D platter.':defs[i][1];dishBtns.forEach((b,j)=>b.classList.toggle('active',i===j));}
+ dishBtns.forEach(b=>b.onclick=()=>focusDish(+b.dataset.dish));
+ document.getElementById('ss3dClose').onclick=()=>focusDish(-1);
+ document.getElementById('ss3dReset').onclick=()=>{focusDish(-1);setOpen(false);rot=0;};
+ canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;spin=0;canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',e=>{if(drag){spin=(e.clientX-lastX)*.006;rot+=spin;lastX=e.clientX;}});
+ canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+ const ray=new T.Raycaster(),pt=new T.Vector2();
+ canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(pt,camera);const hit=ray.intersectObjects(dishes.map(d=>d.g),true)[0];if(hit){let p=hit.object;while(p&&p.parent!==root)p=p.parent;let i=dishes.findIndex(d=>d.g===p);if(i>=0)focusDish(i);}else if(ray.intersectObject(dome).length)setOpen(!opened);});
+ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ addEventListener('resize',resize);resize();
+ const clock=new T.Clock();let visible=true;
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(e=>visible=e[0].isIntersecting,{threshold:.02});observer.observe(document.getElementById('ss3d'));}
+ function frame(){requestAnimationFrame(frame);if(!visible)return;const t=clock.getElapsedTime();if(!drag){rot+=spin;spin*=.94;}root.rotation.y=rot+Math.sin(t*.18)*.025;pivot.rotation.z+=((opened?-1.45:0)-pivot.rotation.z)*.06;
+  dishes.forEach((d,i)=>{d.g.position.y=d.baseY+Math.sin(t*1.2+i)*.025;const s=d.g.scale.x+((focus<0?1:focus===i?1.22:.8)-d.g.scale.x)*.09;d.g.scale.setScalar(s);});
+  renderer.render(scene,camera);
+ }
+ frame();
+})();
+</script>
+
 </body>
 </html>
 
