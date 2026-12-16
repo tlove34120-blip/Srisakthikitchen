@@ -659,6 +659,66 @@ footer {
   style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
   WhatsApp Order
 </a>
+
+<section class="company-enquiry">
+  <h2>Daily Company Food Enquiry</h2>
+
+  <form id="foodEnquiry">
+    <input name="company" placeholder="Company Name" required>
+    <input name="contact" placeholder="Contact Person">
+    <input name="phone" placeholder="Mobile Number" required>
+
+    <label>Delivery Date</label>
+    <input type="date" name="date" required>
+
+    <label>Breakfast Quantity</label>
+    <input type="number" name="breakfast" min="0" value="0">
+
+    <label>Lunch Quantity</label>
+    <input type="number" name="lunch" min="0" value="0">
+
+    <label>Dinner Quantity</label>
+    <input type="number" name="dinner" min="0" value="0">
+
+    <label>Transportation</label>
+    <select name="transport">
+      <option>Required</option>
+      <option>Not Required</option>
+      <option>Need Discussion</option>
+    </select>
+
+    <textarea name="notes" placeholder="Extra Requirements / Notes"></textarea>
+
+    <button type="submit">Send Food Enquiry</button>
+  </form>
+</section>
+
+<script>
+document.getElementById("foodEnquiry").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const f = new FormData(this);
+  const msg = `SRI SAKTHI KITCHEN - FOOD ENQUIRY
+
+Company: ${f.get("company")}
+Contact: ${f.get("contact")}
+Mobile: ${f.get("phone")}
+Date: ${f.get("date")}
+
+Breakfast: ${f.get("breakfast")}
+Lunch: ${f.get("lunch")}
+Dinner: ${f.get("dinner")}
+
+Transportation: ${f.get("transport")}
+Extra Requirements: ${f.get("notes")}`;
+
+  window.open(
+    "https://wa.me/916369243501?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+});
+</script>
+
 </body>
 </html>
 
