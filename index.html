@@ -1,1064 +1,182 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="-lOMfAK4nUVn2KZ9CwxdK9EEsT4Zn3xsMHNTZ1Qc2e0" /><meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>Sri Sakthi Kitchen | Homemade Catering</title>
-<meta name="description" content="Sri Sakthi Kitchen offers authentic homemade South Indian food, catering, corporate orders and regular food delivery in Perundurai, Erode.">
+<title>Sri Sakthi Kitchen - Food Order</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d0b;color:white;
+ font-family:'DM Sans',sans-serif;
 }
-
-body {
-  background: #101010;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
+.hero{
+ text-align:center;padding:35px 15px;
+ background:linear-gradient(120deg,#21130d,#50321e);
 }
-
-header {
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #080808;
-  border-bottom: 1px solid #c9a34c;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+.hero h1{
+ color:#edcc88;font:700 34px 'Playfair Display';
+ margin:10px 0;
 }
-
-.logo {
-  color: #d7b45b;
-  font-size: 22px;
-  font-weight: bold;
+.hero p{color:#d4c2a8}
+.container{max-width:650px;margin:35px auto;padding:15px}
+.form-box{
+ background:#1d1712;border:1px solid #80633d;
+ border-radius:18px;padding:28px;
 }
-
-nav {
-  display: flex;
-  gap: 22px;
+h2{color:#edcc88;font:600 24px 'Playfair Display'}
+label{
+ display:block;color:#e6c887;font-weight:600;
+ font-size:13px;margin:16px 0 7px;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  transition: .3s;
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #715737;background:#100d0b;
+ color:white;font-size:15px;outline:none;
 }
-
-nav a:hover {
-  color: #d7b45b;
+input:focus{border-color:#edcc88}
+.meals{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:15px;
 }
-
-.hero {
-  min-height: 550px;
-  display: flex;
-  align-items: center;
-  padding: 80px 9%;
-  background:
-    linear-gradient(90deg, #080808 10%, #080808bb 60%, #08080855),
-    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600")
-    center/cover no-repeat;
+.meal{
+ background:#302116;border:1px solid #80633d;
+ padding:14px 9px;border-radius:12px;text-align:center;
 }
-
-.hero-content {
-  max-width: 650px;
-  animation: reveal 1.2s ease;
+.meal label{margin:0 0 12px;font-size:12px}
+.meal input{text-align:center;font-weight:bold}
+button{
+ width:100%;margin-top:25px;padding:16px;
+ border:0;border-radius:10px;
+ background:linear-gradient(100deg,#b88a43,#f2d48e);
+ color:#20150b;font-weight:700;font-size:15px;
+ cursor:pointer;
 }
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  color: #e2bd65;
-  line-height: 1.2;
-  margin-bottom: 22px;
+#message{text-align:center;color:#edcc88;font-size:14px}
+@media(max-width:480px){
+ .container{padding:12px}
+ .form-box{padding:18px}
+ .meals{gap:7px}
+ .meal{padding:12px 5px}
+ .meal label{font-size:10px}
+ .hero h1{font-size:28px}
 }
-
-.hero p {
-  color: #eee;
-  font-size: 18px;
-  margin-bottom: 30px;
-}
-
-.btn {
-  display: inline-block;
-  background: #d7b45b;
-  color: #111;
-  padding: 13px 26px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 25px #d7b45b88;
-}
-
-section {
-  padding: 75px 8%;
-}
-
-h2 {
-  color: #d7b45b;
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 34px;
-}
-
-.about {
-  text-align: center;
-  max-width: 850px;
-  margin: auto;
-  color: #ccc;
-  font-size: 17px;
-}
-
-.services {
-  background: #191919;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 25px;
-  max-width: 1100px;
-  margin: auto;
-}
-
-.card {
-  padding: 30px 20px;
-  background: #252525;
-  border: 1px solid #b99445;
-  border-radius: 12px;
-  text-align: center;
-  transition: .4s;
-}
-
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px #d7b45b44;
-}
-
-.card h3 {
-  color: #e2bd65;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #ccc;
-}
-
-.food-section {
-  background: linear-gradient(135deg, #15100b, #302014);
-}
-
-.food-intro {
-  text-align: center;
-  color: #eee0c4;
-  margin-bottom: 35px;
-}
-
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 25px;
-  max-width: 1100px;
-  margin: auto;
-}
-
-.food-card {
-  background: #24180f;
-  border: 1px solid #d7b45b;
-  border-radius: 16px;
-  overflow: hidden;
-  transition: .4s;
-}
-
-.food-card:hover {
-    transform: perspective(1000px) translateY(-12px) rotateX(5deg) rotateY(-3deg) scale(1.03);
-    box-shadow: 0 22px 40px rgba(215, 180, 91, 0.45);
-}
-
-.food-card img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s ease;
-    animation: foodFloat 4s ease-in-out infinite;
-}
-
-.food-card:hover img {
-    transform: scale(1.08) translateZ(15px);
-}
-
-@keyframes foodFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-}
-.food-info {
-  padding: 20px;
-  text-align: center;
-}
-
-.food-info h3 {
-  color: #e9c76b;
-  margin-bottom: 10px;
-}
-
-.food-info p {
-  color: #ddd;
-  font-size: 14px;
-}
-
-.contact {
-  text-align: center;
-  background: #191919;
-}
-
-.contact p {
-  color: #ddd;
-  margin: 8px 0;
-}
-
-.contact a {
-  color: #d7b45b;
-}
-
-footer {
-  background: #080808;
-  padding: 25px;
-  text-align: center;
-  color: #aaa;
-  font-size: 14px;
-}
-
-.whatsapp-btn {
-  position: fixed;
-  bottom: 22px;
-  right: 20px;
-  background: #25D366;
-  color: white;
-  padding: 13px 20px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-weight: bold;
-  z-index: 9999;
-  box-shadow: 0 4px 15px #0008;
-  transition: .3s;
-}
-
-.whatsapp-btn:hover {
-  transform: scale(1.06);
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media(max-width: 700px) {
-  header {
-    flex-direction: column;
-    gap: 12px;
-    padding: 17px 5%;
-  }
-
-  nav {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  nav a {
-    font-size: 13px;
-  }
-
-  .hero {
-    min-height: 480px;
-    padding: 55px 7%;
-  }
-
-  .hero h1 {
-    font-size: 40px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-
-  h2 {
-    font-size: 28px;
-  }
-
-  .whatsapp-btn {
-    bottom: 15px;
-    right: 12px;
-    font-size: 13px;
-    padding: 12px 16px;
-  }
-}
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #d7b45b;
-}
-
-.logo-icon {
-    font-size: 38px;
-    border: 2px solid #d7b45b;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-}
-
-.logo-text strong {
-    font-size: 20px;
-    letter-spacing: 1px;
-}
-
-.logo-text small {
-    font-size: 12px;
-    letter-spacing: 4px;
-.logo-icon {
-    width: 48px;
-    height: 48px;
-    border: 2px solid #d7b45b;
-    border-radius: 50%;
-    color: #d7b45b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    line-height: 1;
-}
-
-.logo-icon .chef-mark {
-    font-size: 14px;
-}
-
-.logo-icon strong {
-    font-size: 21px;
-}}</style>
+</style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">
-
-<span class="logo-icon">
-  <svg xmlns="http://www.w3.org/2000/svg"
-       viewBox="0 0 100 100"
-       width="54" height="54">
-
-    <defs>
-      <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffe8ad"/>
-        <stop offset="50%" stop-color="#d7b45b"/>
-        <stop offset="100%" stop-color="#a97827"/>
-      </linearGradient>
-    </defs>
-
-    <!-- Crescent Moon -->
-    <path d="M64 8
-      A39 39 0 1 0 91 72
-      A33 33 0 0 1 64 8Z"
-      fill="url(#royalGold)"/>
-
-    <!-- S Monogram -->
-    <text x="48" y="70"
-      text-anchor="middle"
-      font-family="Georgia,serif"
-      font-size="47"
-      font-weight="bold"
-      fill="url(#royalGold)">S</text>
-
-    <!-- Chef Hat -->
-    <path d="M34 25
-      C27 19 33 10 41 14
-      C44 4 59 5 62 15
-      C72 12 77 23 69 28
-      Z"
-      fill="#080808"
-      stroke="url(#royalGold)"
-      stroke-width="2.5"/>
-
-    <!-- Fork -->
-    <path d="M76 36 V57 M71 36 V46
-      M76 36 V46 M81 36 V46
-      M71 46 Q76 52 81 46"
-      fill="none"
-      stroke="url(#royalGold)"
-      stroke-width="2.5"
-      stroke-linecap="round"/>
-  </svg>
-</span>
-  <span class="logo-text">
-    <strong>SRI SAKTHI</strong>
-    <small>KITCHEN</small>
-  </span>
-</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#food">Foods</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="hero">
+ <h1>SRI SAKTHI KITCHEN</h1>
+ <p>Daily Company Food Order Enquiry</p>
 </header>
 
-<div class="hero" id="home">
-  <div class="hero-content">
-    <h1>Authentic Homemade Taste</h1>
-    <p>
-      Traditional homemade flavours, premium quality
-      and delicious food for every occasion.
-    </p>
-    <a href="#contact" class="btn">Get Catering Quote</a>
-  </div>
-</div>
+<main class="container">
+ <section class="form-box">
+  <h2>Place Your Food Order</h2>
 
-<section id="about">
-  <h2>About Sri Sakthi Kitchen</h2>
+  <form id="foodForm">
 
-  <div class="about">
-    Welcome to Sri Sakthi Kitchen! We bring love,
-    quality and traditional homemade taste to every meal.
+   <label>Company Name *</label>
+   <input name="company_name" required placeholder="Enter company name">
 
-    Great taste and best quality, even in small quantities.
-    Freshly prepared food with care for every customer.
-  </div>
-</section>
+   <label>Company Location *</label>
+   <input name="location" required placeholder="Enter delivery location">
 
-<section class="services" id="services">
-  <h2>Our Services</h2>
+   <label>Contact Number *</label>
+   <input name="mobile" type="tel" required
+   inputmode="numeric" placeholder="Enter mobile number">
 
-  <div class="cards">
+   <h2>Daily Meal Quantity</h2>
 
-    <div class="card">
-      <h3>Homemade Catering</h3>
-      <p>Fresh food for your special occasions.</p>
+   <div class="meals">
+    <div class="meal">
+     <label>BREAKFAST</label>
+     <input name="breakfast" type="number" min="0" step="1" value="0">
     </div>
 
-    <div class="card">
-      <h3>Corporate Orders</h3>
-      <p>Quality food for offices and business events.</p>
+    <div class="meal">
+     <label>LUNCH</label>
+     <input name="lunch" type="number" min="0" step="1" value="0">
     </div>
 
-    <div class="card">
-      <h3>Regular Delivery</h3>
-      <p>Reliable food delivery services.</p>
+    <div class="meal">
+     <label>DINNER</label>
+     <input name="dinner" type="number" min="0" step="1" value="0">
     </div>
+   </div>
 
-    <div class="card">
-      <h3>Special Events</h3>
-      <p>Delicious food for every celebration.</p>
-    </div>
+   <p id="message"></p>
 
-  </div>
-</section>
+   <button type="submit">SUBMIT FOOD ENQUIRY →</button>
 
-<section class="food-section" id="food">
-  <h2>Our South Indian Specials</h2>
-
-  <p class="food-intro">
-    Authentic Taste • Traditional Recipes • Premium Quality
-  </p>
-
-  <div class="food-grid">
-
-      <div class="food-card">
-  <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Traditional Veg Meals">
-  <div class="food-info">
-    <h3>Traditional Veg Meals</h3>
-    <p>Complete South Indian meals, rice, sambar, rasam, poriyal, kootu and traditional sides.</p>
-  </div>
-</div>
-
-<div class="food-card">
-  <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700" alt="Non Veg Specials">
-  <div class="food-info">
-    <h3>Non-Veg Specials</h3>
-    <p>Chicken, mutton, fish and delicious non-vegetarian meal varieties.</p>
-  </div>
-</div>
-
-<div class="food-card">
-  <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700" alt="Variety Rice">
-  <div class="food-info">
-    <h3>Variety Rice</h3>
-    <p>Lemon rice, tomato rice, coconut rice, tamarind rice and ghee rice.</p>
-  </div>
-</div>
-
-<div class="food-card">
-  <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700" alt="Snacks and Starters">
-  <div class="food-info">
-    <h3>Snacks & Starters</h3>
-    <p>Delicious starters, evening snacks and party favourites.</p>
-  </div>
-</div>
-
-<div class="food-card">
-  <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Sweets and Desserts">
-  <div class="food-info">
-    <h3>Sweets & Desserts</h3>
-    <p>Traditional sweets, desserts and delicious payasam varieties.</p>
-  </div>
-</div>
-
-<div class="food-card">
-  <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700" alt="All Events Catering">
-  <div class="food-info">
-    <h3>All Events Catering</h3>
-    <p>Birthday, corporate, wedding, engagement, family functions, private parties and outdoor catering.</p>
-  </div>
-</div>
-  </div>
-</section>
-
-<!-- PREMIUM SRI SAKTHI KITCHEN LOCATION -->
-<section id="location" class="ss-location">
-  <div class="ss-location-inner">
-
-    <div class="ss-location-copy">
-      <span class="ss-location-eyebrow">
-        <span class="ss-location-line"></span>
-        FIND OUR LOCATION
-        <span class="ss-location-line"></span>
-      </span>
-
-      <h2>
-        Come & Experience
-        <span>Sri Sakthi Kitchen</span>
-      </h2>
-
-      <p class="ss-location-description">
-        Authentic South Indian catering with homemade taste
-        and premium quality. Visit us and discover our location.
-      </p>
-
-      <div class="ss-location-address">
-        <span class="ss-location-pin">✦</span>
-        <div>
-          <strong>OUR LOCATION</strong>
-          <p>Perundurai, Erode, Tamil Nadu</p>
-        </div>
-      </div>
-
-      <a
-        href="https://maps.app.goo.gl/TNy22cBLxWBtxN8M7"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ss-location-button"
-      >
-        <span>⌖</span>
-        GET DIRECTIONS
-        <span class="ss-button-arrow">↗</span>
-      </a>
-
-      <div class="ss-location-note">
-        <span>✦</span>
-        We look forward to serving you
-      </div>
-    </div>
-
-    <div class="ss-location-visual">
-      <div class="ss-qr-frame">
-        <div class="ss-qr-top">
-          <span>VISIT US</span>
-          <span class="ss-qr-star">✦</span>
-        </div>
-
-        <div class="ss-qr-image-wrap">
-          <img
-            src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=https%3A%2F%2Fmaps.app.goo.gl%2FTNy22cBLxWBtxN8M7"
-            alt="Scan to open Sri Sakthi Kitchen location in Google Maps"
-            width="260"
-            height="260"
-            loading="lazy"
-          />
-        </div>
-
-        <h3>SCAN & VISIT US</h3>
-        <p>Scan this QR code to find our location on Google Maps.</p>
-
-        <div class="ss-qr-footer">
-          <span> SRI SAKTHI KITCHEN </span>
-          <span>PERUNDURAI • ERODE</span>
-        </div>
-      </div>
-
-      <div class="ss-location-decoration">✦</div>
-    </div>
-
-  </div>
-</section>
-
-
-<section id="contact" class="contact">
-  <h2>Contact Us</h2>
-
-  <p>Perundurai, Erode, Tamil Nadu</p>
-
-  <p>
-    Email:
-    <a href="mailto:srisakthikitchen16@gmail.com">
-      srisakthikitchen16@gmail.com
-    </a>
-  </p>
-
-  <br>
-
-  <a class="btn"
-   href="mailto:srisakthikitchen16@gmail.com"
-   style="color:#241600; font-weight:bold;">
-   EMAIL US
-</a>
-  
-</section>
-
-<footer>
-  © 2026 Sri Sakthi Kitchen. All Rights Reserved.
-</footer>
-
-</a>
-
-<a
-  href="https://wa.me/916369243501?text=Hello%20Sri%20Sakthi%20Kitchen%2C%20I%20want%20to%20place%20an%20order."
-  target="_blank"
-  rel="noopener noreferrer"
-  style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
-  WhatsApp Order
-</a>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
-.company-enquiry {
-  padding: 85px 7%;
-  background: radial-gradient(circle at top, #302116, #100d0b 65%);
-  font-family: 'DM Sans', sans-serif;
-}
-
-.enquiry-container {
-  max-width: 900px;
-  margin: auto;
-  padding: 38px;
-  background: linear-gradient(145deg,#211812,#14100e);
-  border: 1px solid #9e793d;
-  border-radius: 22px;
-  box-shadow: 0 20px 60px #0009;
-}
-
-.enquiry-heading {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.enquiry-heading span {
-  color: #d8b56b;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.enquiry-heading h2 {
-  font-family: 'Playfair Display',serif;
-  color: #f0cf83;
-  font-size: clamp(27px,4vw,38px);
-  margin: 10px 0;
-}
-
-.enquiry-heading p {
-  color: #b9aaa0;
-  font-size: 14px;
-}
-
-.enquiry-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.enquiry-field label {
-  display: block;
-  color: #e6c989;
-  font-size: 13px;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.enquiry-field input,
-.enquiry-field textarea {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #594532;
-  border-radius: 10px;
-  background: #100d0b;
-  color: white;
-  font: 14px 'DM Sans',sans-serif;
-  outline: none;
-}
-
-.enquiry-field input:focus,
-.enquiry-field textarea:focus {
-  border-color: #d8b56b;
-  box-shadow: 0 0 0 3px #d8b56b20;
-}
-
-.meal-title {
-  color: #f0cf83;
-  font-family: 'Playfair Display',serif;
-  font-size: 20px;
-  margin: 30px 0 15px;
-}
-
-.meal-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 14px;
-}
-
-.meal-box {
-  padding: 18px 12px;
-  background: #2a1c13;
-  border: 1px solid #72552f;
-  border-radius: 13px;
-  text-align: center;
-}
-
-.meal-box label {
-  display: block;
-  color: #e8c77e;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.meal-box input {
-  width: 100%;
-  padding: 12px 5px;
-  border-radius: 8px;
-  border: 1px solid #8e7044;
-  background: #120e0b;
-  color: white;
-  text-align: center;
-  font-size: 18px;
-}
-
-.enquiry-submit {
-  width: 100%;
-  padding: 16px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(110deg,#b78a43,#f0d28d);
-  color: #21150c;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.enquiry-submit:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px #d8b56b40;
-}
-
-.enquiry-note {
-  text-align: center;
-  color: #a99b8d;
-  font-size: 12px;
-  margin-top: 15px;
-}
-
-@media(max-width:650px) {
-  .company-enquiry { padding: 55px 5%; }
-  .enquiry-container { padding: 23px 16px; }
-  .enquiry-grid { grid-template-columns: 1fr; }
-  .meal-grid { gap: 8px; }
-  .meal-box { padding: 14px 7px; }
-}
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
-.company-enquiry {
-  padding: 70px 16px;
-  background: radial-gradient(circle at top,#352319,#100d0b 70%);
-  font-family:'DM Sans',sans-serif;
-}
-
-.enquiry-container {
-  max-width:850px;
-  margin:auto;
-  padding:clamp(20px,5vw,42px);
-  background:#1b140f;
-  border:1px solid #9b773f;
-  border-radius:20px;
-  box-shadow:0 20px 55px #0008;
-}
-
-.enquiry-heading{text-align:center;margin-bottom:30px}
-.enquiry-heading span{color:#d9b66d;letter-spacing:3px;font-size:11px;font-weight:700}
-.enquiry-heading h2{
-  font-family:'Playfair Display',serif;
-  color:#f0d18d;font-size:clamp(27px,5vw,38px);
-  margin:10px 0;
-}
-.enquiry-heading p{color:#c2b3a5;font-size:14px}
-
-.enquiry-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-
-.enquiry-field label{
-  display:block;color:#e5c782;
-  font-size:13px;font-weight:600;margin-bottom:8px;
-}
-
-.enquiry-field input,.enquiry-field textarea{
-  width:100%;min-width:0;padding:14px;
-  border:1px solid #614b34;border-radius:9px;
-  background:#100d0b;color:white;
-  font:15px 'DM Sans',sans-serif;
-  outline:none;
-}
-
-.enquiry-field input:focus,.enquiry-field textarea:focus{
-  border-color:#e0bc70;
-  box-shadow:0 0 0 3px #d8b56b22;
-}
-
-.meal-title{
-  color:#f0cf83;font:600 21px 'Playfair Display',serif;
-  margin:30px 0 15px;
-}
-
-.meal-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:13px;
-}
-
-.meal-box{
-  padding:18px 12px;background:#2a1c13;
-  border:1px solid #72552f;border-radius:12px;text-align:center;
-}
-
-.meal-box label{
-  display:block;color:#e8c77e;font-weight:700;
-  font-size:13px;margin-bottom:12px;
-}
-
-.meal-box input{
-  width:100%;min-width:0;padding:13px 5px;
-  border:1px solid #8e7044;border-radius:8px;
-  background:#100d0b;color:white;
-  text-align:center;font-size:18px;
-}
-
-.enquiry-submit{
-  width:100%;padding:16px;margin-top:23px;
-  border:0;border-radius:10px;
-  background:linear-gradient(110deg,#b78a43,#f0d28d);
-  color:#21150c;font-size:15px;font-weight:700;
-  cursor:pointer;
-}
-.enquiry-submit:hover{filter:brightness(1.08)}
-.enquiry-note{text-align:center;color:#b9aa9c;font-size:12px;margin-top:14px}
-
-@media(max-width:600px){
-  .company-enquiry{padding:45px 12px}
-  .enquiry-container{padding:23px 16px;border-radius:15px}
-  .enquiry-grid{grid-template-columns:1fr;gap:14px}
-  .meal-grid{gap:8px}
-  .meal-box{padding:14px 6px}
-  .meal-box label{font-size:11px}
-  .meal-box input{font-size:17px}
-}
-</style>
-
-<section class="company-enquiry" id="company-enquiry">
-  <div class="enquiry-container">
-
-    <div class="enquiry-heading">
-      <span>SRI SAKTHI CORPORATE CATERING</span>
-      <h2>Place Your Food Enquiry</h2>
-      <p>Tell us your daily food requirements. We will contact you.</p>
-    </div>
-
-    <form id="foodEnquiry">
-
-      <div class="enquiry-grid">
-
-        <div class="enquiry-field">
-          <label>Company Name *</label>
-          <input name="company" placeholder="Enter company name" required>
-        </div>
-
-        <div class="enquiry-field">
-          <label>Contact Person</label>
-          <input name="contact" placeholder="Your name">
-        </div>
-
-        <div class="enquiry-field">
-          <label>Mobile Number *</label>
-          <input name="phone" type="tel" inputmode="tel"
-            placeholder="10-digit mobile number" required>
-        </div>
-
-        <div class="enquiry-field">
-          <label>Company Location</label>
-          <input name="location" placeholder="Company / delivery location">
-        </div>
-
-      </div>
-
-      <h3 class="meal-title">Your Daily Meal Quantity</h3>
-
-      <div class="meal-grid">
-        <div class="meal-box">
-          <label>BREAKFAST</label>
-          <input type="number" name="breakfast" min="0" step="1" value="0">
-        </div>
-
-        <div class="meal-box">
-          <label>LUNCH</label>
-          <input type="number" name="lunch" min="0" step="1" value="0">
-        </div>
-
-        <div class="meal-box">
-          <label>DINNER</label>
-          <input type="number" name="dinner" min="0" step="1" value="0">
-        </div>
-      </div>
-
-      <div class="enquiry-field" style="margin-top:24px">
-        <label>Additional Requirements</label>
-        <textarea name="notes" rows="4"
-          placeholder="Food preferences, extra items, special instructions..."></textarea>
-      </div>
-
-      <button type="submit" class="enquiry-submit">
-        SEND ENQUIRY ON WHATSAPP →
-      </button>
-
-      <p class="enquiry-note">
-        Submit your enquiry. Our team will contact you for confirmation and quotation.
-      </p>
-
-    </form>
-  </div>
-</section>
+  </form>
+ </section>
+</main>
 
 <script>
-document.getElementById("foodEnquiry").addEventListener("submit", function(e) {
-  e.preventDefault();
+document.getElementById("foodForm").addEventListener("submit",async function(e){
+ e.preventDefault();
 
-  const f = new FormData(this);
-  const phone = String(f.get("phone") || "").replace(/\D/g, "");
+ const form=e.currentTarget;
+ const data=Object.fromEntries(new FormData(form));
 
-  if (phone.length < 10 || phone.length > 13) {
-    alert("Please enter a valid mobile number.");
-    return;
-  }
+ data.breakfast=Number(data.breakfast||0);
+ data.lunch=Number(data.lunch||0);
+ data.dinner=Number(data.dinner||0);
 
-  const breakfast = Number(f.get("breakfast")) || 0;
-  const lunch = Number(f.get("lunch")) || 0;
-  const dinner = Number(f.get("dinner")) || 0;
+ const msg=document.getElementById("message");
+ const btn=form.querySelector("button");
 
-  if (breakfast + lunch + dinner === 0) {
-    alert("Please enter at least one meal quantity.");
-    return;
-  }
+ if(data.mobile.replace(/\D/g,"").length<10){
+  msg.textContent="Please enter a valid mobile number.";
+  return;
+ }
 
-  const msg = `SRI SAKTHI KITCHEN - COMPANY FOOD ENQUIRY
+ if(data.breakfast+data.lunch+data.dinner===0){
+  msg.textContent="Please enter at least one meal quantity.";
+  return;
+ }
 
-Company: ${f.get("company")}
-Contact: ${f.get("contact")}
-Mobile: ${phone}
-Location: ${f.get("location")}
+ btn.disabled=true;
+ btn.textContent="SUBMITTING...";
 
-Breakfast: ${breakfast}
-Lunch: ${lunch}
-Dinner: ${dinner}
+ try{
+  const response=await fetch("/api/orders",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(data)
+  });
 
-Additional Requirements:
-${f.get("notes") || "None"}
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error);
 
-Please contact us with your quotation and order confirmation.`;
+  msg.textContent="Order submitted successfully! Order: "+result.order_number;
 
-  const whatsappURL =
-    "https://wa.me/916369243501?text=" + encodeURIComponent(msg);
+  const message=
+`SRI SAKTHI KITCHEN - FOOD ENQUIRY
+Order: ${result.order_number}
+Company: ${data.company_name}
+Location: ${data.location}
+Contact: ${data.mobile}
+Breakfast: ${data.breakfast}
+Lunch: ${data.lunch}
+Dinner: ${data.dinner}`;
 
-  window.open(whatsappURL, "_blank");
-});
-</script>
+  window.open("https://wa.me/916369243501?text="+encodeURIComponent(message),"_blank");
+  form.reset();
 
-document.getElementById("foodEnquiry").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const f = new FormData(this);
-  const msg = `SRI SAKTHI KITCHEN - FOOD ENQUIRY
-
-Company: ${f.get("company")}
-Contact: ${f.get("contact")}
-Mobile: ${f.get("phone")}
-Date: ${f.get("date")}
-
-Breakfast: ${f.get("breakfast")}
-Lunch: ${f.get("lunch")}
-Dinner: ${f.get("dinner")}
-
-Transportation: ${f.get("transport")}
-Extra Requirements: ${f.get("notes")}`;
-
-  window.open(
-    "https://wa.me/916369243501?text=" + encodeURIComponent(msg),
-    "_blank"
-  );
+ }catch(error){
+  msg.textContent=error.message||"Order submission failed. Please try again.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="SUBMIT FOOD ENQUIRY →";
+ }
 });
 </script>
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
