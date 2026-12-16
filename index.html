@@ -660,40 +660,255 @@ footer {
   WhatsApp Order
 </a>
 
-<section class="company-enquiry">
-  <h2>Daily Company Food Enquiry</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
-  <form id="foodEnquiry">
-    <input name="company" placeholder="Company Name" required>
-    <input name="contact" placeholder="Contact Person">
-    <input name="phone" placeholder="Mobile Number" required>
+.company-enquiry {
+  padding: 85px 7%;
+  background: radial-gradient(circle at top, #302116, #100d0b 65%);
+  font-family: 'DM Sans', sans-serif;
+}
 
-    <label>Delivery Date</label>
-    <input type="date" name="date" required>
+.enquiry-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 38px;
+  background: linear-gradient(145deg,#211812,#14100e);
+  border: 1px solid #9e793d;
+  border-radius: 22px;
+  box-shadow: 0 20px 60px #0009;
+}
 
-    <label>Breakfast Quantity</label>
-    <input type="number" name="breakfast" min="0" value="0">
+.enquiry-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
 
-    <label>Lunch Quantity</label>
-    <input type="number" name="lunch" min="0" value="0">
+.enquiry-heading span {
+  color: #d8b56b;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
 
-    <label>Dinner Quantity</label>
-    <input type="number" name="dinner" min="0" value="0">
+.enquiry-heading h2 {
+  font-family: 'Playfair Display',serif;
+  color: #f0cf83;
+  font-size: clamp(27px,4vw,38px);
+  margin: 10px 0;
+}
 
-    <label>Transportation</label>
-    <select name="transport">
-      <option>Required</option>
-      <option>Not Required</option>
-      <option>Need Discussion</option>
-    </select>
+.enquiry-heading p {
+  color: #b9aaa0;
+  font-size: 14px;
+}
 
-    <textarea name="notes" placeholder="Extra Requirements / Notes"></textarea>
+.enquiry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
 
-    <button type="submit">Send Food Enquiry</button>
-  </form>
+.enquiry-field label {
+  display: block;
+  color: #e6c989;
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.enquiry-field input,
+.enquiry-field textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #594532;
+  border-radius: 10px;
+  background: #100d0b;
+  color: white;
+  font: 14px 'DM Sans',sans-serif;
+  outline: none;
+}
+
+.enquiry-field input:focus,
+.enquiry-field textarea:focus {
+  border-color: #d8b56b;
+  box-shadow: 0 0 0 3px #d8b56b20;
+}
+
+.meal-title {
+  color: #f0cf83;
+  font-family: 'Playfair Display',serif;
+  font-size: 20px;
+  margin: 30px 0 15px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+}
+
+.meal-box {
+  padding: 18px 12px;
+  background: #2a1c13;
+  border: 1px solid #72552f;
+  border-radius: 13px;
+  text-align: center;
+}
+
+.meal-box label {
+  display: block;
+  color: #e8c77e;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.meal-box input {
+  width: 100%;
+  padding: 12px 5px;
+  border-radius: 8px;
+  border: 1px solid #8e7044;
+  background: #120e0b;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+}
+
+.enquiry-submit {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg,#b78a43,#f0d28d);
+  color: #21150c;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.enquiry-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #d8b56b40;
+}
+
+.enquiry-note {
+  text-align: center;
+  color: #a99b8d;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+@media(max-width:650px) {
+  .company-enquiry { padding: 55px 5%; }
+  .enquiry-container { padding: 23px 16px; }
+  .enquiry-grid { grid-template-columns: 1fr; }
+  .meal-grid { gap: 8px; }
+  .meal-box { padding: 14px 7px; }
+}
+</style>
+
+<section class="company-enquiry" id="company-enquiry">
+  <div class="enquiry-container">
+
+    <div class="enquiry-heading">
+      <span>CORPORATE FOOD SERVICES</span>
+      <h2>Daily Food Enquiry</h2>
+      <p>Share your company's food requirements with us.</p>
+    </div>
+
+    <form id="foodEnquiry">
+
+      <div class="enquiry-grid">
+        <div class="enquiry-field">
+          <label>Company Name *</label>
+          <input name="company" placeholder="Enter company name" required>
+        </div>
+
+        <div class="enquiry-field">
+          <label>Contact Person</label>
+          <input name="contact" placeholder="Your name">
+        </div>
+
+        <div class="enquiry-field">
+          <label>Mobile Number *</label>
+          <input name="phone" type="tel" placeholder="Mobile number"
+                 pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="enquiry-field">
+          <label>Company Location</label>
+          <input name="location" placeholder="Company / delivery location">
+        </div>
+      </div>
+
+      <h3 class="meal-title">Daily Meal Requirements</h3>
+
+      <div class="meal-grid">
+        <div class="meal-box">
+          <label>BREAKFAST</label>
+          <input type="number" name="breakfast" min="0" value="0">
+        </div>
+
+        <div class="meal-box">
+          <label>LUNCH</label>
+          <input type="number" name="lunch" min="0" value="0">
+        </div>
+
+        <div class="meal-box">
+          <label>DINNER</label>
+          <input type="number" name="dinner" min="0" value="0">
+        </div>
+      </div>
+
+      <div class="enquiry-field" style="margin-top:24px">
+        <label>Additional Requirements</label>
+        <textarea name="notes" rows="4"
+          placeholder="Food preferences, extra items, quantity details or other requirements..."></textarea>
+      </div>
+
+      <button type="submit" class="enquiry-submit">
+        SEND FOOD ENQUIRY ON WHATSAPP →
+      </button>
+
+      <p class="enquiry-note">
+        Our team will contact you to discuss your requirements and quotation.
+      </p>
+
+    </form>
+  </div>
 </section>
 
 <script>
+document.getElementById("foodEnquiry").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const f = new FormData(this);
+
+  const msg = `SRI SAKTHI KITCHEN - COMPANY FOOD ENQUIRY
+
+Company: ${f.get("company")}
+Contact Person: ${f.get("contact")}
+Mobile: ${f.get("phone")}
+Location: ${f.get("location")}
+
+BREAKFAST: ${f.get("breakfast")}
+LUNCH: ${f.get("lunch")}
+DINNER: ${f.get("dinner")}
+
+Additional Requirements:
+${f.get("notes") || "None"}
+
+Please contact us with your quotation.`;
+
+  window.open(
+    "https://wa.me/916369243501?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+});
+</script>
+
 document.getElementById("foodEnquiry").addEventListener("submit", function(e) {
   e.preventDefault();
 
