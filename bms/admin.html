@@ -142,6 +142,28 @@ th{color:#6e6258;background:#faf8f4}
  </div>
 </div>
 
+
+<div class="card">
+ <h2>Payment Entry & Verification</h2>
+ <p class="muted">Record company payments. New entries stay Pending until you verify receipt; only Verified payments reduce the invoice balance.</p>
+ <div class="grid">
+  <div><label>Invoice</label><select id="paymentInvoice"><option value="">Select invoice</option></select></div>
+  <div><label>Payment Date</label><input id="paymentDate" type="date"></div>
+  <div><label>Amount (₹)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></div>
+  <div><label>Payment Method</label><select id="paymentMethod"><option value="UPI">UPI</option><option value="Cash">Cash</option><option value="Bank Transfer">Bank Transfer</option><option value="Cheque">Cheque</option><option value="Other">Other</option></select></div>
+  <div><label>Reference / UTR Number</label><input id="paymentReference" placeholder="Optional transaction reference"></div>
+  <div><label>Notes</label><input id="paymentNotes" placeholder="Optional notes"></div>
+ </div>
+ <div class="actions"><button id="savePaymentBtn">Save Payment (Pending Verification)</button><button id="refreshPaymentsBtn" class="secondary">Refresh Payments</button></div>
+ <div id="paymentMsg" class="status">Select an invoice to view payment records.</div>
+ <div class="scroll">
+  <table>
+   <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th><th>Action</th></tr></thead>
+   <tbody id="paymentRows"><tr><td colspan="6">No invoice selected.</td></tr></tbody>
+  </table>
+ </div>
+</div>
+
 <div class="card">
  <div class="top"><h2>Daily Order Records</h2><button id="refresh" class="secondary">Refresh Orders</button></div>
  <div class="grid">
@@ -257,6 +279,7 @@ async function loadInvoices(){
  if(error){setMsg("historyMsg","Invoice history failed: "+error.message);return}
  invoices=data||[];
  renderInvoices();
+ populatePaymentInvoices();
 }
 
 function renderInvoices(){
@@ -284,6 +307,77 @@ function renderInvoices(){
  document.querySelectorAll("[data-invoice]").forEach(btn=>{
   btn.addEventListener("click",()=>showInvoice(btn.dataset.invoice));
  });
+}
+
+
+function populatePaymentInvoices(){
+ const current=$("paymentInvoice").value;
+ $("paymentInvoice").innerHTML='<option value="">Select invoice</option>'+
+ invoices.map(i=>'<option value="'+esc(i.invoice_id)+'">'+esc(i.invoice_number)+' — '+esc(i.company_name)+' — '+money(i.balance_amount)+' due</option>').join("");
+ if(current && invoices.some(i=>i.invoice_id===current)) $("paymentInvoice").value=current;
+ else if(selectedInvoice) $("paymentInvoice").value=selectedInvoice.invoice_id;
+}
+async function loadPayments(){
+ const invoiceId=$("paymentInvoice").value;
+ if(!invoiceId){
+  $("paymentRows").innerHTML='<tr><td colspan="6">Select an invoice to view payments.</td></tr>';
+  setMsg("paymentMsg","Select an invoice to view payment records.");
+  return;
+ }
+ setMsg("paymentMsg","Loading payment records...");
+ const {data,error}=await db.from("payments")
+  .select("id,payment_date,amount,payment_method,reference_number,verification_status,notes")
+  .eq("invoice_id",invoiceId).order("payment_date",{ascending:false});
+ if(error){setMsg("paymentMsg","Payment history failed: "+error.message);return}
+ $("paymentRows").innerHTML=(data||[]).map(p=>{
+  const pending=p.verification_status==="Pending";
+  const actions=pending
+   ? '<button class="green" data-payment-verify="'+esc(p.id)+'">Verify</button> <button class="secondary" data-payment-reject="'+esc(p.id)+'">Reject</button>'
+   : '<span class="muted">—</span>';
+  return '<tr><td>'+esc(p.payment_date)+'</td><td>'+money(p.amount)+'</td><td>'+esc(p.payment_method||"—")+'</td><td>'+esc(p.reference_number||"—")+'</td><td><span class="pill">'+esc(p.verification_status)+'</span></td><td>'+actions+'</td></tr>';
+ }).join("")||'<tr><td colspan="6">No payments recorded for this invoice.</td></tr>';
+ document.querySelectorAll("[data-payment-verify]").forEach(b=>b.addEventListener("click",()=>updatePaymentStatus(b.dataset.paymentVerify,"Verified")));
+ document.querySelectorAll("[data-payment-reject]").forEach(b=>b.addEventListener("click",()=>updatePaymentStatus(b.dataset.paymentReject,"Rejected")));
+ const verified=(data||[]).filter(p=>p.verification_status==="Verified").reduce((s,p)=>s+Number(p.amount||0),0);
+ const pendingTotal=(data||[]).filter(p=>p.verification_status==="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
+ setMsg("paymentMsg","Verified received: "+money(verified)+" · Pending verification: "+money(pendingTotal));
+}
+async function savePayment(){
+ const invoiceId=$("paymentInvoice").value;
+ const amount=Number($("paymentAmount").value);
+ const paymentDate=$("paymentDate").value;
+ if(!invoiceId){setMsg("paymentMsg","Select an invoice first.");return}
+ if(!Number.isFinite(amount)||amount<=0){setMsg("paymentMsg","Enter a valid payment amount greater than zero.");return}
+ if(!paymentDate){setMsg("paymentMsg","Select the payment date.");return}
+ const inv=invoices.find(i=>i.invoice_id===invoiceId);
+ if(!inv){setMsg("paymentMsg","Invoice not found. Refresh invoices and try again.");return}
+ if(amount>Number(inv.balance_amount||0)){setMsg("paymentMsg","Amount is greater than the current outstanding balance ("+money(inv.balance_amount)+"). Refresh and check pending payments before adding.");return}
+ $("savePaymentBtn").disabled=true;
+ setMsg("paymentMsg","Saving payment as Pending...");
+ const {error}=await db.from("payments").insert({
+  invoice_id:invoiceId,payment_date:paymentDate,amount,
+  payment_method:$("paymentMethod").value,
+  reference_number:$("paymentReference").value.trim()||null,
+  verification_status:"Pending",
+  notes:$("paymentNotes").value.trim()||null
+ });
+ $("savePaymentBtn").disabled=false;
+ if(error){setMsg("paymentMsg","Payment save failed: "+error.message);return}
+ $("paymentAmount").value="";
+ $("paymentReference").value="";
+ $("paymentNotes").value="";
+ setMsg("paymentMsg","Payment saved as Pending. Verify it after confirming the money was received.");
+ await loadPayments();
+}
+async function updatePaymentStatus(paymentId,status){
+ const action=status==="Verified"?"verify":"reject";
+ if(!confirm("Are you sure you want to "+action+" this payment?"))return;
+ setMsg("paymentMsg","Updating payment...");
+ const {error}=await db.from("payments").update({verification_status:status}).eq("id",paymentId);
+ if(error){setMsg("paymentMsg","Payment update failed: "+error.message);return}
+ await loadInvoices();
+ await loadPayments();
+ if(selectedInvoice) await showInvoice(selectedInvoice.invoice_id);
 }
 
 async function showInvoice(id){
@@ -329,6 +423,10 @@ $("loginBtn").onclick=async()=>{
  $("loginBtn").disabled=false;
 };
 $("generateBtn").onclick=generateInvoice;
+$("paymentInvoice").addEventListener("change",loadPayments);
+$("savePaymentBtn").onclick=savePayment;
+$("refreshPaymentsBtn").onclick=loadPayments;
+$("paymentDate").value=new Date().toLocaleDateString("en-CA");
 $("refresh").onclick=loadOrders;
 $("refreshAll").onclick=initializeDashboard;
 $("logout").onclick=()=>db.auth.signOut();
