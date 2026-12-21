@@ -462,7 +462,8 @@ async function showInvoice(id){
  selectedInvoice=inv;
  setMsg("invoiceDetailMsg","Loading invoice details...");
  $("invoicePrint").classList.remove("hidden");
- $("printBtn").disabled=true;\n $("shareInvoiceBtn").disabled=true;
+ $("printBtn").disabled=true;
+ $("shareInvoiceBtn").disabled=true;
 
  const {data,error}=await db.from("invoice_orders")
  .select("order_id,orders(order_date,breakfast_qty,lunch_qty,dinner_qty,total_amount)")
@@ -486,6 +487,7 @@ async function showInvoice(id){
  $("printTotal").textContent="Invoice Total: "+money(inv.total_amount);
  $("printBalance").textContent="Paid: "+money(inv.paid_amount)+" | Outstanding: "+money(inv.balance_amount);
  $("printBtn").disabled=false;
+ $("shareInvoiceBtn").disabled=false;
  setMsg("invoiceDetailMsg","Invoice loaded. Use Print / Save PDF.");
 }
 
