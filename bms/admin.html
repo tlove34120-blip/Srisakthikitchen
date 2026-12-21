@@ -165,6 +165,25 @@ th{color:#6e6258;background:#faf8f4}
 </div>
 
 <div class="card">
+ <div class="top"><h2>Customer Outstanding & Monthly Collection</h2><button id="refreshReportsBtn" class="secondary">Refresh Report</button></div>
+ <p class="muted">Company-wise invoice balance and verified payments received during the selected month.</p>
+ <div class="grid">
+  <div><label>Collection Month</label><input id="reportMonth" type="month"></div>
+  <div><label>Search company</label><input id="reportSearch" placeholder="Search company"></div>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div class="stat"><span class="muted">Invoices in selected month</span><strong id="reportBilled">₹0.00</strong></div>
+  <div class="stat"><span class="muted">Verified collection in selected month</span><strong id="reportCollected">₹0.00</strong></div>
+  <div class="stat"><span class="muted">Current outstanding</span><strong id="reportOutstanding">₹0.00</strong></div>
+ </div>
+ <div id="reportMsg" class="status">Select month to load report.</div>
+ <div class="scroll"><table>
+  <thead><tr><th>Company</th><th>Invoice this month</th><th>Verified collection this month</th><th>Current outstanding</th></tr></thead>
+  <tbody id="customerReportRows"><tr><td colspan="4">No report loaded.</td></tr></tbody>
+ </table></div>
+</div>
+
+<div class="card">
  <div class="top"><h2>Daily Order Records</h2><button id="refresh" class="secondary">Refresh Orders</button></div>
  <div class="grid">
   <div><label>From date</label><input id="from" type="date"></div>
@@ -209,6 +228,7 @@ function adminSession(session){
 async function initializeDashboard(){
  $("billingMonth").value ||= localMonth();
  await Promise.all([loadCustomers(),loadOrders(),loadInvoices()]);
+ await loadCustomerReports();
 }
 
 async function loadCustomers(){
@@ -380,6 +400,42 @@ async function updatePaymentStatus(paymentId,status){
  if(selectedInvoice) await showInvoice(selectedInvoice.invoice_id);
 }
 
+async function loadCustomerReports(){
+ const month=$("reportMonth").value||localMonth();
+ $("reportMonth").value=month;
+ const [year,mon]=month.split("-").map(Number);
+ const start=month+"-01";
+ const nextDate=new Date(year,mon,1);
+ const end=nextDate.getFullYear()+"-"+String(nextDate.getMonth()+1).padStart(2,"0")+"-01";
+ setMsg("reportMsg","Loading customer collection report...");
+ const {data:payments,error}=await db.from("payments")
+  .select("invoice_id,amount,payment_date")
+  .eq("verification_status","Verified")
+  .gte("payment_date",start).lt("payment_date",end);
+ if(error){setMsg("reportMsg","Report payment loading failed: "+error.message);return}
+ const invoiceById=new Map(invoices.map(i=>[i.invoice_id,i]));
+ const rows=new Map();
+ const getRow=(name)=>{if(!rows.has(name))rows.set(name,{company:name,billed:0,collected:0,outstanding:0});return rows.get(name)};
+ invoices.forEach(i=>{
+  const name=i.company_name||"Unnamed company";
+  const r=getRow(name);
+  r.outstanding+=Number(i.balance_amount||0);
+  if(String(i.billing_period_start||"").startsWith(month))r.billed+=Number(i.total_amount||0);
+ });
+ (payments||[]).forEach(p=>{
+  const inv=invoiceById.get(p.invoice_id);
+  if(!inv)return;
+  getRow(inv.company_name||"Unnamed company").collected+=Number(p.amount||0);
+ });
+ const list=[...rows.values()].sort((a,b)=>a.company.localeCompare(b.company));
+ const filtered=list.filter(r=>r.company.toLowerCase().includes($("reportSearch").value.trim().toLowerCase()));
+ $("reportBilled").textContent=money(list.reduce((sum,r)=>sum+r.billed,0));
+ $("reportCollected").textContent=money(list.reduce((sum,r)=>sum+r.collected,0));
+ $("reportOutstanding").textContent=money(list.reduce((sum,r)=>sum+r.outstanding,0));
+ $("customerReportRows").innerHTML=filtered.map(r=>"<tr><td>"+esc(r.company)+"</td><td>"+money(r.billed)+"</td><td>"+money(r.collected)+"</td><td>"+money(r.outstanding)+"</td></tr>").join("")||'<tr><td colspan="4">No customer records found.</td></tr>';
+ setMsg("reportMsg","Report month: "+month+" · "+filtered.length+" companies shown. Collection includes Verified payments only.");
+}
+
 async function showInvoice(id){
  const inv=invoices.find(x=>x.invoice_id===id);
  if(!inv)return;
@@ -432,6 +488,10 @@ $("refreshAll").onclick=initializeDashboard;
 $("logout").onclick=()=>db.auth.signOut();
 $("printBtn").onclick=()=>window.print();
 $("invoiceSearch").addEventListener("input",renderInvoices);
+$("reportMonth").value=localMonth();
+$("reportMonth").addEventListener("change",loadCustomerReports);
+$("reportSearch").addEventListener("input",loadCustomerReports);
+$("refreshReportsBtn").onclick=loadCustomerReports;
 ["from","to","search"].forEach(id=>$(id).addEventListener("input",renderOrders));
 
 if(!cfg?.url||!cfg?.publishableKey){
