@@ -1,0 +1,536 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sri Sakthi Kitchen | BMS Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+:root{font-family:Inter,system-ui,Arial;color:#29231f;background:#f7f4ed}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{max-width:1200px;margin:24px auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:#7c2432;letter-spacing:.1em}
+.card{background:white;border:1px solid #e7dfd3;border-radius:16px;padding:20px;margin:16px 0}
+h1{font-size:27px}h2{font-size:21px}h3{margin-top:0}
+label{font-size:13px;font-weight:700}
+input,select{width:100%;padding:11px;border:1px solid #d9d0c4;border-radius:8px;margin-top:5px;background:white}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;background:#7c2432;color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#5c574f}
+.green{background:#267044}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #eee7dd;vertical-align:top}
+th{color:#6e6258;background:#faf8f4}
+.scroll{overflow:auto}
+.muted{color:#756d64;font-size:13px}
+.status{padding:11px;background:#f4f0e8;border-radius:8px;white-space:pre-wrap;margin:10px 0}
+.hidden{display:none!important}
+.stat{background:#faf8f4;padding:14px;border-radius:12px}
+.stat strong{font-size:22px;display:block;margin-top:6px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f3eee6;font-size:12px}
+.success{color:#176b36}.warning{color:#9a6200}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#invoicePrint{background:white;padding:25px;border:1px solid #eee;border-radius:12px}
+@media(max-width:600px){.wrap{padding:10px}.card{padding:14px}h1{font-size:23px}}
+@media print{
+ body{background:white}
+ body *{visibility:hidden!important}
+ #invoicePrint,#invoicePrint *{visibility:visible!important}
+ #invoicePrint{position:absolute;left:0;top:0;width:100%;border:0}
+ .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top">
+ <div class="brand">SRI SAKTHI KITCHEN · BMS</div>
+ <a class="btn" href="index.html">BMS Home</a>
+</div>
+
+<h1>Admin Dashboard</h1>
+<p class="muted">Daily orders · Monthly billing · Payments · Customer accounts</p>
+
+<section id="login" class="card">
+ <h3>Admin Login</h3>
+ <div class="grid">
+  <div><label>Email</label><input id="email" type="email" autocomplete="username"></div>
+  <div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div>
+ </div>
+ <p><button id="loginBtn">Sign in</button></p>
+ <div id="loginMsg" class="status">Enter your admin login details.</div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+ <div class="top">
+  <h2>Monthly Invoice Generator</h2>
+  <button id="refreshAll" class="secondary">Refresh All</button>
+ </div>
+ <p class="muted">Select a company and billing month to generate one invoice for all eligible unbilled orders.</p>
+ <div class="grid">
+  <div>
+   <label>Company</label>
+   <select id="customerSelect"><option value="">Loading customers...</option></select>
+  </div>
+  <div>
+   <label>Billing Month</label>
+   <input type="month" id="billingMonth">
+  </div>
+ </div>
+ <div class="actions">
+  <button id="generateBtn">Generate Monthly Invoice</button>
+ </div>
+ <div id="invoiceMsg" class="status">Select a company and month.</div>
+</div>
+
+<div class="card">
+ <h2>Invoice Summary</h2>
+ <div class="grid">
+  <div class="stat"><span class="muted">Total Invoices</span><strong id="invoiceCount">0</strong></div>
+  <div class="stat"><span class="muted">Total Billed</span><strong id="billedTotal">₹0.00</strong></div>
+  <div class="stat"><span class="muted">Payments Received</span><strong id="paidTotal">₹0.00</strong></div>
+  <div class="stat"><span class="muted">Outstanding</span><strong id="outstandingTotal">₹0.00</strong></div>
+ </div>
+</div>
+
+<div class="card">
+ <div class="top"><h2>Monthly Invoice History</h2></div>
+ <div class="grid">
+  <div>
+   <label>Search company / invoice number</label>
+   <input id="invoiceSearch" placeholder="Search invoices">
+  </div>
+ </div>
+ <div id="historyMsg" class="status">Loading invoices...</div>
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Invoice No.</th><th>Company</th><th>Period</th>
+    <th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th>
+   </tr></thead>
+   <tbody id="invoiceRows"></tbody>
+  </table>
+ </div>
+</div>
+
+<div class="card">
+ <h2>Selected Invoice Details</h2>
+ <div id="invoiceDetailMsg" class="status">Select an invoice from history.</div>
+ <div id="invoicePrint" class="hidden">
+  <h2>SRI SAKTHI KITCHEN</h2>
+  <p>Monthly Food Supply Invoice</p>
+  <div id="printHeader"></div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Date</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Amount</th></tr></thead>
+    <tbody id="detailRows"></tbody>
+   </table>
+  </div>
+  <h3 id="printTotal"></h3>
+  <p id="printBalance"></p>
+  <p class="muted">Thank you for your business.</p>
+ </div>
+ <div class="actions no-print">
+  <button id="printBtn" class="green" disabled>Print / Save PDF</button>
+  <button id="shareInvoiceBtn" class="secondary" disabled>Share Invoice on WhatsApp</button>
+ </div>
+</div>
+
+
+<div class="card">
+ <h2>Payment Entry & Verification</h2>
+ <p class="muted">Record company payments. New entries stay Pending until you verify receipt; only Verified payments reduce the invoice balance.</p>
+ <div class="grid">
+  <div><label>Invoice</label><select id="paymentInvoice"><option value="">Select invoice</option></select></div>
+  <div><label>Payment Date</label><input id="paymentDate" type="date"></div>
+  <div><label>Amount (₹)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></div>
+  <div><label>Payment Method</label><select id="paymentMethod"><option value="UPI">UPI</option><option value="Cash">Cash</option><option value="Bank Transfer">Bank Transfer</option><option value="Cheque">Cheque</option><option value="Other">Other</option></select></div>
+  <div><label>Reference / UTR Number</label><input id="paymentReference" placeholder="Optional transaction reference"></div>
+  <div><label>Notes</label><input id="paymentNotes" placeholder="Optional notes"></div>
+ </div>
+ <div class="actions"><button id="savePaymentBtn">Save Payment (Pending Verification)</button><button id="refreshPaymentsBtn" class="secondary">Refresh Payments</button></div>
+ <div id="paymentMsg" class="status">Select an invoice to view payment records.</div>
+ <div class="scroll">
+  <table>
+   <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th><th>Action</th></tr></thead>
+   <tbody id="paymentRows"><tr><td colspan="6">No invoice selected.</td></tr></tbody>
+  </table>
+ </div>
+</div>
+
+<div class="card">
+ <div class="top"><h2>Customer Outstanding & Monthly Collection</h2><button id="refreshReportsBtn" class="secondary">Refresh Report</button></div>
+ <p class="muted">Company-wise invoice balance and verified payments received during the selected month.</p>
+ <div class="grid">
+  <div><label>Collection Month</label><input id="reportMonth" type="month"></div>
+  <div><label>Search company</label><input id="reportSearch" placeholder="Search company"></div>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div class="stat"><span class="muted">Invoices in selected month</span><strong id="reportBilled">₹0.00</strong></div>
+  <div class="stat"><span class="muted">Verified collection in selected month</span><strong id="reportCollected">₹0.00</strong></div>
+  <div class="stat"><span class="muted">Current outstanding</span><strong id="reportOutstanding">₹0.00</strong></div>
+ </div>
+ <div id="reportMsg" class="status">Select month to load report.</div>
+ <div class="scroll"><table>
+  <thead><tr><th>Company</th><th>Invoice this month</th><th>Verified collection this month</th><th>Current outstanding</th></tr></thead>
+  <tbody id="customerReportRows"><tr><td colspan="4">No report loaded.</td></tr></tbody>
+ </table></div>
+</div>
+
+<div class="card">
+ <div class="top"><h2>Daily Order Records</h2><button id="refresh" class="secondary">Refresh Orders</button></div>
+ <div class="grid">
+  <div><label>From date</label><input id="from" type="date"></div>
+  <div><label>To date</label><input id="to" type="date"></div>
+  <div><label>Search company / phone</label><input id="search" placeholder="Search"></div>
+ </div>
+ <p id="summary" class="muted"></p>
+ <div id="msg" class="status"></div>
+ <div class="scroll">
+  <table>
+   <thead><tr>
+    <th>Date</th><th>Company</th><th>Contact</th>
+    <th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Total</th><th>Status</th>
+   </tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+ </div>
+</div>
+
+<div class="actions"><button id="logout" class="secondary">Sign out</button></div>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ADMIN_ID="6470eaec-093f-440d-8bf9-0853a9206131";
+const cfg=window.SUPABASE_CONFIG;
+let db,allOrders=[],customers=[],invoices=[],selectedInvoice=null;
+
+function money(n){return "₹"+Number(n||0).toFixed(2)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function localMonth(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function setMsg(id,s){$(id).textContent=s}
+function adminSession(session){
+ const ok=session?.user?.id===ADMIN_ID;
+ $("login").classList.toggle("hidden",ok);
+ $("dashboard").classList.toggle("hidden",!ok);
+ if(session?.user&&!ok)setMsg("loginMsg","This account is not the configured admin account.");
+ if(ok)initializeDashboard();
+}
+async function initializeDashboard(){
+ $("billingMonth").value ||= localMonth();
+ await Promise.all([loadCustomers(),loadOrders(),loadInvoices()]);
+ await loadCustomerReports();
+}
+
+async function loadCustomers(){
+ const {data,error}=await db.from("customers")
+  .select("id,company_name,location,contact_number")
+  .order("company_name");
+ if(error){setMsg("invoiceMsg","Customer loading failed: "+error.message);return}
+ customers=data||[];
+ $("customerSelect").innerHTML='<option value="">Select company</option>'+
+ customers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.company_name||"Unnamed")+
+ (c.location?" — "+esc(c.location):"")+'</option>').join("");
+}
+
+async function loadOrders(){
+ setMsg("msg","Loading orders...");
+ const {data,error}=await db.from("orders")
+ .select("id,order_date,breakfast_qty,lunch_qty,dinner_qty,total_amount,status,payment_status,customers(company_name,location,contact_number)")
+ .order("order_date",{ascending:false}).limit(500);
+ if(error){setMsg("msg","Load failed: "+error.message);return}
+ allOrders=data||[];
+ renderOrders();
+}
+
+function renderOrders(){
+ const q=$("search").value.trim().toLowerCase(),from=$("from").value,to=$("to").value;
+ const list=allOrders.filter(o=>
+ (!from||o.order_date>=from)&&(!to||o.order_date<=to)&&
+ (!q||[o.customers?.company_name,o.customers?.contact_number,o.customers?.location].join(" ").toLowerCase().includes(q))
+ );
+ $("rows").innerHTML=list.map(o=>{
+ const c=o.customers||{};
+ return "<tr><td>"+esc(o.order_date)+"</td><td>"+esc(c.company_name||"—")+"<br><small>"+esc(c.location||"")+"</small></td><td>"+esc(c.contact_number||"—")+"</td><td>"+Number(o.breakfast_qty||0)+"</td><td>"+Number(o.lunch_qty||0)+"</td><td>"+Number(o.dinner_qty||0)+"</td><td>"+money(o.total_amount)+"</td><td>"+esc(o.payment_status||o.status||"Pending")+"</td></tr>";
+ }).join("")||'<tr><td colspan="8">No matching orders found.</td></tr>';
+ $("summary").textContent=list.length+" orders · Total "+money(list.reduce((s,o)=>s+Number(o.total_amount||0),0));
+ setMsg("msg","Showing latest "+allOrders.length+" records (maximum 500).");
+}
+
+async function generateInvoice(){
+ const customerId=$("customerSelect").value;
+ const month=$("billingMonth").value;
+ if(!customerId||!month){setMsg("invoiceMsg","Select company and billing month first.");return}
+ const monthDate=month+"-01";
+ $("generateBtn").disabled=true;
+ setMsg("invoiceMsg","Generating monthly invoice...");
+ try{
+  const {data,error}=await db.rpc("generate_monthly_invoice",{
+   p_customer_id:customerId,p_month:monthDate
+  });
+  if(error)throw error;
+  if(!data?.success){
+   setMsg("invoiceMsg",data?.message||"Invoice already exists. Check invoice history.");
+  }else{
+   setMsg("invoiceMsg",
+    "SUCCESS! Invoice: "+data.invoice_number+
+    "\nOrders included: "+data.order_count+
+    "\nInvoice total: "+money(data.total_amount));
+  }
+  await loadInvoices();
+ }catch(e){
+  setMsg("invoiceMsg","Invoice generation failed: "+(e.message||String(e)));
+ }finally{$("generateBtn").disabled=false}
+}
+
+async function loadInvoices(){
+ setMsg("historyMsg","Loading invoice history...");
+ const {data,error}=await db.from("invoice_balances")
+ .select("*").order("billing_period_start",{ascending:false});
+ if(error){setMsg("historyMsg","Invoice history failed: "+error.message);return}
+ invoices=data||[];
+ renderInvoices();
+ populatePaymentInvoices();
+}
+
+function renderInvoices(){
+ const q=$("invoiceSearch").value.trim().toLowerCase();
+ const list=invoices.filter(i=>
+ [i.invoice_number,i.company_name].join(" ").toLowerCase().includes(q)
+ );
+ $("invoiceRows").innerHTML=list.map(i=>
+ '<tr><td>'+esc(i.invoice_number)+'</td>'+
+ '<td>'+esc(i.company_name)+'</td>'+
+ '<td>'+esc(i.billing_period_start)+' to '+esc(i.billing_period_end)+'</td>'+
+ '<td>'+money(i.total_amount)+'</td>'+
+ '<td>'+money(i.paid_amount)+'</td>'+
+ '<td>'+money(i.balance_amount)+'</td>'+
+ '<td><span class="pill">'+esc(i.status)+'</span></td>'+
+ '<td><button class="secondary" data-invoice="'+esc(i.invoice_id)+'">View</button></td></tr>'
+ ).join("")||'<tr><td colspan="8">No invoices found.</td></tr>';
+
+ $("invoiceCount").textContent=invoices.length;
+ $("billedTotal").textContent=money(invoices.reduce((s,i)=>s+Number(i.total_amount||0),0));
+ $("paidTotal").textContent=money(invoices.reduce((s,i)=>s+Number(i.paid_amount||0),0));
+ $("outstandingTotal").textContent=money(invoices.reduce((s,i)=>s+Number(i.balance_amount||0),0));
+ setMsg("historyMsg",invoices.length+" invoices found.");
+
+ document.querySelectorAll("[data-invoice]").forEach(btn=>{
+  btn.addEventListener("click",()=>showInvoice(btn.dataset.invoice));
+ });
+}
+
+
+function populatePaymentInvoices(){
+ const current=$("paymentInvoice").value;
+ $("paymentInvoice").innerHTML='<option value="">Select invoice</option>'+
+ invoices.map(i=>'<option value="'+esc(i.invoice_id)+'">'+esc(i.invoice_number)+' — '+esc(i.company_name)+' — '+money(i.balance_amount)+' due</option>').join("");
+ if(current && invoices.some(i=>i.invoice_id===current)) $("paymentInvoice").value=current;
+ else if(selectedInvoice) $("paymentInvoice").value=selectedInvoice.invoice_id;
+}
+async function loadPayments(){
+ const invoiceId=$("paymentInvoice").value;
+ if(!invoiceId){
+  $("paymentRows").innerHTML='<tr><td colspan="6">Select an invoice to view payments.</td></tr>';
+  setMsg("paymentMsg","Select an invoice to view payment records.");
+  return;
+ }
+ setMsg("paymentMsg","Loading payment records...");
+ const {data,error}=await db.from("payments")
+  .select("id,payment_date,amount,payment_method,reference_number,verification_status,notes")
+  .eq("invoice_id",invoiceId).order("payment_date",{ascending:false});
+ if(error){setMsg("paymentMsg","Payment history failed: "+error.message);return}
+ $("paymentRows").innerHTML=(data||[]).map(p=>{
+  const pending=p.verification_status==="Pending";
+  const actions=pending
+   ? '<button class="green" data-payment-verify="'+esc(p.id)+'">Verify</button> <button class="secondary" data-payment-reject="'+esc(p.id)+'">Reject</button>'
+   : '<span class="muted">—</span>';
+  return '<tr><td>'+esc(p.payment_date)+'</td><td>'+money(p.amount)+'</td><td>'+esc(p.payment_method||"—")+'</td><td>'+esc(p.reference_number||"—")+'</td><td><span class="pill">'+esc(p.verification_status)+'</span></td><td>'+actions+'</td></tr>';
+ }).join("")||'<tr><td colspan="6">No payments recorded for this invoice.</td></tr>';
+ document.querySelectorAll("[data-payment-verify]").forEach(b=>b.addEventListener("click",()=>updatePaymentStatus(b.dataset.paymentVerify,"Verified")));
+ document.querySelectorAll("[data-payment-reject]").forEach(b=>b.addEventListener("click",()=>updatePaymentStatus(b.dataset.paymentReject,"Rejected")));
+ const verified=(data||[]).filter(p=>p.verification_status==="Verified").reduce((s,p)=>s+Number(p.amount||0),0);
+ const pendingTotal=(data||[]).filter(p=>p.verification_status==="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
+ setMsg("paymentMsg","Verified received: "+money(verified)+" · Pending verification: "+money(pendingTotal));
+}
+async function savePayment(){
+ const invoiceId=$("paymentInvoice").value;
+ const amount=Number($("paymentAmount").value);
+ const paymentDate=$("paymentDate").value;
+ if(!invoiceId){setMsg("paymentMsg","Select an invoice first.");return}
+ if(!Number.isFinite(amount)||amount<=0){setMsg("paymentMsg","Enter a valid payment amount greater than zero.");return}
+ if(!paymentDate){setMsg("paymentMsg","Select the payment date.");return}
+ const inv=invoices.find(i=>i.invoice_id===invoiceId);
+ if(!inv){setMsg("paymentMsg","Invoice not found. Refresh invoices and try again.");return}
+ if(amount>Number(inv.balance_amount||0)){setMsg("paymentMsg","Amount is greater than the current outstanding balance ("+money(inv.balance_amount)+"). Refresh and check pending payments before adding.");return}
+ $("savePaymentBtn").disabled=true;
+ setMsg("paymentMsg","Saving payment as Pending...");
+ const {error}=await db.from("payments").insert({
+  invoice_id:invoiceId,payment_date:paymentDate,amount,
+  payment_method:$("paymentMethod").value,
+  reference_number:$("paymentReference").value.trim()||null,
+  verification_status:"Pending",
+  notes:$("paymentNotes").value.trim()||null
+ });
+ $("savePaymentBtn").disabled=false;
+ if(error){setMsg("paymentMsg","Payment save failed: "+error.message);return}
+ $("paymentAmount").value="";
+ $("paymentReference").value="";
+ $("paymentNotes").value="";
+ setMsg("paymentMsg","Payment saved as Pending. Verify it after confirming the money was received.");
+ await loadPayments();
+}
+async function updatePaymentStatus(paymentId,status){
+ const action=status==="Verified"?"verify":"reject";
+ if(!confirm("Are you sure you want to "+action+" this payment?"))return;
+ setMsg("paymentMsg","Updating payment...");
+ const {error}=await db.from("payments").update({verification_status:status}).eq("id",paymentId);
+ if(error){setMsg("paymentMsg","Payment update failed: "+error.message);return}
+ await loadInvoices();
+ await loadPayments();
+ if(selectedInvoice) await showInvoice(selectedInvoice.invoice_id);
+}
+
+async function loadCustomerReports(){
+ const month=$("reportMonth").value||localMonth();
+ $("reportMonth").value=month;
+ const [year,mon]=month.split("-").map(Number);
+ const start=month+"-01";
+ const nextDate=new Date(year,mon,1);
+ const end=nextDate.getFullYear()+"-"+String(nextDate.getMonth()+1).padStart(2,"0")+"-01";
+ setMsg("reportMsg","Loading customer collection report...");
+ const {data:payments,error}=await db.from("payments")
+  .select("invoice_id,amount,payment_date")
+  .eq("verification_status","Verified")
+  .gte("payment_date",start).lt("payment_date",end);
+ if(error){setMsg("reportMsg","Report payment loading failed: "+error.message);return}
+ const invoiceById=new Map(invoices.map(i=>[i.invoice_id,i]));
+ const rows=new Map();
+ const getRow=(name)=>{if(!rows.has(name))rows.set(name,{company:name,billed:0,collected:0,outstanding:0});return rows.get(name)};
+ invoices.forEach(i=>{
+  const name=i.company_name||"Unnamed company";
+  const r=getRow(name);
+  r.outstanding+=Number(i.balance_amount||0);
+  if(String(i.billing_period_start||"").startsWith(month))r.billed+=Number(i.total_amount||0);
+ });
+ (payments||[]).forEach(p=>{
+  const inv=invoiceById.get(p.invoice_id);
+  if(!inv)return;
+  getRow(inv.company_name||"Unnamed company").collected+=Number(p.amount||0);
+ });
+ const list=[...rows.values()].sort((a,b)=>a.company.localeCompare(b.company));
+ const filtered=list.filter(r=>r.company.toLowerCase().includes($("reportSearch").value.trim().toLowerCase()));
+ $("reportBilled").textContent=money(list.reduce((sum,r)=>sum+r.billed,0));
+ $("reportCollected").textContent=money(list.reduce((sum,r)=>sum+r.collected,0));
+ $("reportOutstanding").textContent=money(list.reduce((sum,r)=>sum+r.outstanding,0));
+ $("customerReportRows").innerHTML=filtered.map(r=>"<tr><td>"+esc(r.company)+"</td><td>"+money(r.billed)+"</td><td>"+money(r.collected)+"</td><td>"+money(r.outstanding)+"</td></tr>").join("")||'<tr><td colspan="4">No customer records found.</td></tr>';
+ setMsg("reportMsg","Report month: "+month+" · "+filtered.length+" companies shown. Collection includes Verified payments only.");
+}
+
+function shareInvoiceWhatsApp(){
+ const inv=selectedInvoice;
+ if(!inv){setMsg("invoiceDetailMsg","Select an invoice first.");return}
+ const message=[
+  "Sri Sakthi Kitchen — Monthly Food Supply Invoice",
+  "Invoice: "+(inv.invoice_number||""),
+  "Company: "+(inv.company_name||""),
+  "Billing period: "+(inv.billing_period_start||"")+" to "+(inv.billing_period_end||""),
+  "Invoice total: "+money(inv.total_amount),
+  "Verified paid: "+money(inv.paid_amount),
+  "Outstanding: "+money(inv.balance_amount),
+  "Due date: "+(inv.due_date||"—"),
+  "",
+  "Please find the invoice PDF attached. Thank you."
+ ].join("\\n");
+ window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+ setMsg("invoiceDetailMsg","WhatsApp opened with invoice details. Download the PDF using Print / Save PDF, then attach it in WhatsApp before sending.");
+}
+
+async function showInvoice(id){
+ const inv=invoices.find(x=>x.invoice_id===id);
+ if(!inv)return;
+ selectedInvoice=inv;
+ setMsg("invoiceDetailMsg","Loading invoice details...");
+ $("invoicePrint").classList.remove("hidden");
+ $("printBtn").disabled=true;
+ $("shareInvoiceBtn").disabled=true;
+
+ const {data,error}=await db.from("invoice_orders")
+ .select("order_id,orders(order_date,breakfast_qty,lunch_qty,dinner_qty,total_amount)")
+ .eq("invoice_id",id);
+ if(error){setMsg("invoiceDetailMsg","Could not load invoice orders: "+error.message);return}
+
+ $("printHeader").innerHTML=
+  "<p><b>Invoice:</b> "+esc(inv.invoice_number)+"</p>"+
+  "<p><b>Company:</b> "+esc(inv.company_name)+"</p>"+
+  "<p><b>Invoice date:</b> "+esc(inv.invoice_date)+"</p>"+
+  "<p><b>Billing period:</b> "+esc(inv.billing_period_start)+" to "+esc(inv.billing_period_end)+"</p>"+
+  "<p><b>Due date:</b> "+esc(inv.due_date||"—")+"</p>";
+
+ $("detailRows").innerHTML=(data||[]).map(link=>{
+  const o=link.orders||{};
+  return "<tr><td>"+esc(o.order_date)+"</td><td>"+Number(o.breakfast_qty||0)+
+  "</td><td>"+Number(o.lunch_qty||0)+"</td><td>"+Number(o.dinner_qty||0)+
+  "</td><td>"+money(o.total_amount)+"</td></tr>";
+ }).join("")||'<tr><td colspan="5">No linked orders.</td></tr>';
+
+ $("printTotal").textContent="Invoice Total: "+money(inv.total_amount);
+ $("printBalance").textContent="Paid: "+money(inv.paid_amount)+" | Outstanding: "+money(inv.balance_amount);
+ $("printBtn").disabled=false;
+ $("shareInvoiceBtn").disabled=false;
+ setMsg("invoiceDetailMsg","Invoice loaded. Use Print / Save PDF.");
+}
+
+$("loginBtn").onclick=async()=>{
+ if(!db)return;
+ $("loginBtn").disabled=true;
+ const {error}=await db.auth.signInWithPassword({
+  email:$("email").value.trim(),password:$("password").value
+ });
+ setMsg("loginMsg",error?error.message:"Login successful.");
+ $("loginBtn").disabled=false;
+};
+$("generateBtn").onclick=generateInvoice;
+$("paymentInvoice").addEventListener("change",loadPayments);
+$("savePaymentBtn").onclick=savePayment;
+$("refreshPaymentsBtn").onclick=loadPayments;
+$("paymentDate").value=new Date().toLocaleDateString("en-CA");
+$("refresh").onclick=loadOrders;
+$("refreshAll").onclick=initializeDashboard;
+$("logout").onclick=()=>db.auth.signOut();
+$("printBtn").onclick=()=>window.print();
+$("shareInvoiceBtn").onclick=shareInvoiceWhatsApp;
+$("invoiceSearch").addEventListener("input",renderInvoices);
+$("reportMonth").value=localMonth();
+$("reportMonth").addEventListener("change",loadCustomerReports);
+$("reportSearch").addEventListener("input",loadCustomerReports);
+$("refreshReportsBtn").onclick=loadCustomerReports;
+["from","to","search"].forEach(id=>$(id).addEventListener("input",renderOrders));
+
+if(!cfg?.url||!cfg?.publishableKey){
+ setMsg("loginMsg","Setup needed: check bms/config.js and Supabase configuration.");
+ $("loginBtn").disabled=true;
+}else{
+ db=window.supabase.createClient(cfg.url,cfg.publishableKey);
+ db.auth.onAuthStateChange((_event,session)=>{
+  setTimeout(()=>adminSession(session),0);
+ });
+ db.auth.getSession().then(({data,error})=>{
+  if(error)setMsg("loginMsg",error.message);
+  adminSession(data?.session);
+ });
+}
+})();
+</script>
+</body>
+</html>
