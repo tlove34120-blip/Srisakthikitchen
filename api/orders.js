@@ -31,7 +31,6 @@ export default async function handler(req, res) {
     const base = supabaseUrl.replace(/\/$/, "");
     const headers = {
       apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
       "Content-Type": "application/json"
     };
     async function request(path, options = {}) {
