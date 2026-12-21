@@ -139,6 +139,7 @@ th{color:#6e6258;background:#faf8f4}
  </div>
  <div class="actions no-print">
   <button id="printBtn" class="green" disabled>Print / Save PDF</button>
+  <button id="shareInvoiceBtn" class="secondary" disabled>Share Invoice on WhatsApp</button>
  </div>
 </div>
 
@@ -436,13 +437,32 @@ async function loadCustomerReports(){
  setMsg("reportMsg","Report month: "+month+" · "+filtered.length+" companies shown. Collection includes Verified payments only.");
 }
 
+function shareInvoiceWhatsApp(){
+ const inv=selectedInvoice;
+ if(!inv){setMsg("invoiceDetailMsg","Select an invoice first.");return}
+ const message=[
+  "Sri Sakthi Kitchen — Monthly Food Supply Invoice",
+  "Invoice: "+(inv.invoice_number||""),
+  "Company: "+(inv.company_name||""),
+  "Billing period: "+(inv.billing_period_start||"")+" to "+(inv.billing_period_end||""),
+  "Invoice total: "+money(inv.total_amount),
+  "Verified paid: "+money(inv.paid_amount),
+  "Outstanding: "+money(inv.balance_amount),
+  "Due date: "+(inv.due_date||"—"),
+  "",
+  "Please find the invoice PDF attached. Thank you."
+ ].join("\\n");
+ window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+ setMsg("invoiceDetailMsg","WhatsApp opened with invoice details. Download the PDF using Print / Save PDF, then attach it in WhatsApp before sending.");
+}
+
 async function showInvoice(id){
  const inv=invoices.find(x=>x.invoice_id===id);
  if(!inv)return;
  selectedInvoice=inv;
  setMsg("invoiceDetailMsg","Loading invoice details...");
  $("invoicePrint").classList.remove("hidden");
- $("printBtn").disabled=true;
+ $("printBtn").disabled=true;\n $("shareInvoiceBtn").disabled=true;
 
  const {data,error}=await db.from("invoice_orders")
  .select("order_id,orders(order_date,breakfast_qty,lunch_qty,dinner_qty,total_amount)")
@@ -486,7 +506,7 @@ $("paymentDate").value=new Date().toLocaleDateString("en-CA");
 $("refresh").onclick=loadOrders;
 $("refreshAll").onclick=initializeDashboard;
 $("logout").onclick=()=>db.auth.signOut();
-$("printBtn").onclick=()=>window.print();
+$("printBtn").onclick=()=>window.print();\n$("shareInvoiceBtn").onclick=shareInvoiceWhatsApp;
 $("invoiceSearch").addEventListener("input",renderInvoices);
 $("reportMonth").value=localMonth();
 $("reportMonth").addEventListener("change",loadCustomerReports);
