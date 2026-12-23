@@ -34,6 +34,7 @@ th{color:#6e6258;background:#faf8f4}
 .stat strong{font-size:22px;display:block;margin-top:6px}
 .pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f3eee6;font-size:12px}
 .success{color:#176b36}.warning{color:#9a6200}
+.whatsapp{background:#16834a;padding:8px 11px;font-size:12px;white-space:nowrap}.whatsapp:focus{outline:3px solid #b7e7c8;outline-offset:2px}.disabled-action{display:inline-block;padding:8px 10px;border-radius:8px;background:#eee9e2;color:#756d64;font-size:12px;white-space:nowrap}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 #invoicePrint{background:white;padding:25px;border:1px solid #eee;border-radius:12px}
 @media(max-width:600px){.wrap{padding:10px}.card{padding:14px}h1{font-size:23px}}
@@ -197,7 +198,7 @@ th{color:#6e6258;background:#faf8f4}
   <table>
    <thead><tr>
     <th>Date</th><th>Company</th><th>Contact</th>
-    <th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Total</th><th>Status</th>
+    <th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Total</th><th>Order Status</th><th>Payment</th><th>WhatsApp</th>
    </tr></thead>
    <tbody id="rows"></tbody>
   </table>
@@ -261,8 +262,26 @@ function renderOrders(){
  );
  $("rows").innerHTML=list.map(o=>{
  const c=o.customers||{};
- return "<tr><td>"+esc(o.order_date)+"</td><td>"+esc(c.company_name||"—")+"<br><small>"+esc(c.location||"")+"</small></td><td>"+esc(c.contact_number||"—")+"</td><td>"+Number(o.breakfast_qty||0)+"</td><td>"+Number(o.lunch_qty||0)+"</td><td>"+Number(o.dinner_qty||0)+"</td><td>"+money(o.total_amount)+"</td><td>"+esc(o.payment_status||o.status||"Pending")+"</td></tr>";
- }).join("")||'<tr><td colspan="8">No matching orders found.</td></tr>';
+ const phone=String(c.contact_number||"").replace(/\D/g,"");
+ const isPending=String(o.status||"").toLowerCase()==="pending";
+ const msg=[
+  "Vanakkam "+(c.company_name||"")+"!",
+  "Sri Sakthi Kitchen has received your daily meal order.",
+  "Order date: "+(o.order_date||"—"),
+  "Breakfast: "+Number(o.breakfast_qty||0),
+  "Lunch: "+Number(o.lunch_qty||0),
+  "Dinner: "+Number(o.dinner_qty||0),
+  "Order total: "+money(o.total_amount),
+  "",
+  "Please reply to confirm your order. Our team will contact you if any details need clarification.",
+  "Thank you,",
+  "Sri Sakthi Kitchen"
+ ].join("\n");
+ const waLink=isPending&&/^[6-9][0-9]{9}$/.test(phone)
+  ? '<a class="btn whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/91'+phone+'?text='+encodeURIComponent(msg)+'">WhatsApp</a>'
+  : (isPending?'<span class="disabled-action" title="Check this customer mobile number">Check number</span>':'<span class="muted">—</span>');
+ return "<tr><td>"+esc(o.order_date)+"</td><td>"+esc(c.company_name||"—")+"<br><small>"+esc(c.location||"")+"</small></td><td>"+esc(c.contact_number||"—")+"</td><td>"+Number(o.breakfast_qty||0)+"</td><td>"+Number(o.lunch_qty||0)+"</td><td>"+Number(o.dinner_qty||0)+"</td><td>"+money(o.total_amount)+"</td><td>"+esc(o.status||"Pending")+"</td><td>"+esc(o.payment_status||"Pending")+"</td><td>"+waLink+"</td></tr>";
+ }).join("")||'<tr><td colspan="10">No matching orders found.</td></tr>';
  $("summary").textContent=list.length+" orders · Total "+money(list.reduce((s,o)=>s+Number(o.total_amount||0),0));
  setMsg("msg","Showing latest "+allOrders.length+" records (maximum 500).");
 }
