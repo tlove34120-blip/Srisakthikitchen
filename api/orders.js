@@ -15,12 +15,12 @@ export default async function handler(req, res) {
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const company = String(body.company_name || "").trim();
     const location = String(body.location || "").trim();
-    const phone = String(body.mobile || "").replace(/\s+/g, "");
+    const phone = String(body.mobile || "").trim();
     const breakfast = Number(body.breakfast || 0);
     const lunch = Number(body.lunch || 0);
     const dinner = Number(body.dinner || 0);
 
-    if (!company || !location || !/^\+?[0-9]{10,15}$/.test(phone)) {
+    if (!company || !location || !/^[6-9][0-9]{9}$/.test(phone)) {
       return res.status(400).json({ error: "Enter a valid company name, location and contact number." });
     }
     if (![breakfast, lunch, dinner].every(n => Number.isInteger(n) && n >= 0) ||
