@@ -78,7 +78,7 @@ async function saveAssignment(orderId){
  if(!memberId){message("ordersMsg","Select a family member before saving.");return}
  const {error}=await db.from("order_assignments").upsert({order_id:orderId,family_member_id:memberId,assigned_by:ADMIN_ID,assigned_at:new Date().toISOString()},{onConflict:"order_id"});
  if(error){message("ordersMsg","Save failed: "+error.message);return}
- message("ordersMsg","Assignment saved.");await loadOrders();
+ await loadOrders();message("ordersMsg","Assignment saved successfully. Refresh the page to verify it remains saved.");
 }
 $("loginBtn").onclick=async()=>{
  if(!db)return;$("loginBtn").disabled=true;
