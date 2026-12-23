@@ -68,7 +68,7 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 <form id="foodForm">
 <label>Company Name *</label><input name="company_name" required placeholder="Enter company name">
 <label>Company Location *</label><input name="location" required placeholder="Enter delivery location">
-<label>Contact Number *</label><input name="mobile" type="tel" required inputmode="numeric" placeholder="Enter mobile number">
+<label>Contact Number *</label><input name="mobile" type="tel" required inputmode="numeric" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" title="Enter a valid 10-digit Indian mobile number" placeholder="Enter 10-digit mobile number">
 <h2 style="font-size:22px;margin-top:23px">Daily Meal Quantity</h2>
 <div class="meals"><div class="meal"><label>BREAKFAST</label><input name="breakfast" type="number" min="0" step="1" value="0"></div><div class="meal"><label>LUNCH</label><input name="lunch" type="number" min="0" step="1" value="0"></div><div class="meal"><label>DINNER</label><input name="dinner" type="number" min="0" step="1" value="0"></div></div>
 <p id="message" role="status" aria-live="polite"></p><button class="submit-btn" type="submit">SUBMIT FOOD ENQUIRY →</button>
@@ -81,6 +81,7 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 const cursorGlow=document.createElement("span");cursorGlow.className="cursor-glow";cursorGlow.setAttribute("aria-hidden","true");document.body.appendChild(cursorGlow);window.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){cursorGlow.style.left=e.clientX+"px";cursorGlow.style.top=e.clientY+"px";cursorGlow.classList.add("visible");}});window.addEventListener("pointerdown",()=>cursorGlow.classList.add("is-clicking"));window.addEventListener("pointerup",()=>cursorGlow.classList.remove("is-clicking"));document.addEventListener("mouseleave",()=>cursorGlow.classList.remove("visible"));
+document.querySelector('input[name="mobile"]').addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,10);});
 document.getElementById("foodForm").addEventListener("submit",async function(e){
  e.preventDefault();
  const form=e.currentTarget;
@@ -90,7 +91,7 @@ document.getElementById("foodForm").addEventListener("submit",async function(e){
  data.dinner=Number(data.dinner||0);
  const msg=document.getElementById("message");
  const btn=form.querySelector("button");
- if(data.mobile.replace(/\D/g,"").length<10){msg.textContent="Please enter a valid mobile number.";return;}
+ if(!/^[6-9][0-9]{9}$/.test(data.mobile)){msg.textContent="Please enter a valid 10-digit Indian mobile number.";return;}
  if(data.breakfast+data.lunch+data.dinner===0){msg.textContent="Please enter at least one meal quantity.";return;}
  btn.disabled=true;btn.textContent="SUBMITTING...";
  try{
