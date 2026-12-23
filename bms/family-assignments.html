@@ -17,7 +17,7 @@
 <section id="login" class="card"><h3>Admin Login</h3><div class="grid"><div><label>Email</label><input id="email" type="email" autocomplete="username"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div><p><button id="loginBtn">Sign in</button></p><div id="loginMsg" class="status">Sign in with the existing Sri Sakthi Kitchen admin account.</div></section>
 <section id="app" class="hidden">
 <div class="card"><h2>Family Team</h2><p class="muted">Phone numbers intentionally left blank until final setup.</p><div class="grid"><div><label>Member name</label><input id="memberName" maxlength="80" placeholder="Enter family member name"></div><div style="display:flex;align-items:end"><button id="addMember">Add Member</button></div></div><div id="teamMsg" class="status">Loading team...</div><div class="scroll"><table><thead><tr><th>Name</th><th>WhatsApp</th><th>Active</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
-<div class="card"><div class="top"><h2>Assign Daily Orders</h2><button id="refresh" class="secondary">Refresh</button></div><p class="muted">Choose a family member for each order and press Save Assignment. This records the assignment in Supabase.</p><div id="ordersMsg" class="status">Loading orders...</div><div class="scroll"><table><thead><tr><th>Date / Company</th><th>Meal quantities</th><th>Total</th><th>Status</th><th>Assigned member</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+<div class="card"><div class="top"><h2>Assign Daily Orders</h2><button id="refresh" class="secondary">Refresh</button></div><p class="muted">Choose a family member and press Save Assignment. Use Notify to open a pre-filled WhatsApp message for the assigned member. Add WhatsApp numbers in the final setup step.</p><div id="ordersMsg" class="status">Loading orders...</div><div class="scroll"><table><thead><tr><th>Date / Company</th><th>Meal quantities</th><th>Total</th><th>Status</th><th>Assigned member</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
 <div class="card"><h2>How family WhatsApp handoff will work</h2><ol><li>Admin assigns an order to a family member.</li><li>After that member's own WhatsApp number is added, Notify opens a message to that member.</li><li>The family member opens the customer chat link from their own phone and sends the pre-filled customer message manually.</li></ol><p class="muted">WhatsApp does not send automatically. The member must tap Send. Do not share the admin password casually; a shared admin login gives everyone the same dashboard permissions.</p></div>
 <button id="logout" class="secondary">Sign out</button>
 </section></main>
@@ -68,10 +68,25 @@ function renderOrders(){
  $("orderRows").innerHTML=orders.map(o=>{
  const c=o.customers||{},assigned=assignments[o.id]||"";
  const opts='<option value="">Unassigned</option>'+members.filter(m=>m.is_active).map(m=>'<option value="'+esc(m.id)+'" '+(assigned===m.id?"selected":"")+'>'+esc(m.member_name)+'</option>').join("");
- return "<tr><td>"+esc(o.order_date)+"<br><b>"+esc(c.company_name||"Unknown company")+"</b><br><span class='muted'>"+esc(c.location||"")+"</span></td><td>Breakfast: "+Number(o.breakfast_qty||0)+"<br>Lunch: "+Number(o.lunch_qty||0)+"<br>Dinner: "+Number(o.dinner_qty||0)+"</td><td>"+money(o.total_amount)+"</td><td><span class='pill'>"+esc(o.status||"Pending")+"</span></td><td><select data-member-for='"+esc(o.id)+"'>"+opts+"</select></td><td><button data-save-for='"+esc(o.id)+"'>Save</button></td></tr>";
+ return "<tr><td>"+esc(o.order_date)+"<br><b>"+esc(c.company_name||"Unknown company")+"</b><br><span class='muted'>"+esc(c.location||"")+"</span></td><td>Breakfast: "+Number(o.breakfast_qty||0)+"<br>Lunch: "+Number(o.lunch_qty||0)+"<br>Dinner: "+Number(o.dinner_qty||0)+"</td><td>"+money(o.total_amount)+"</td><td><span class='pill'>"+esc(o.status||"Pending")+"</span></td><td><select data-member-for='"+esc(o.id)+"'>"+opts+"</select></td><td><button data-save-for='"+esc(o.id)+"'>Save</button> <button class="green" data-notify-for='"+esc(o.id)+"'>Notify</button></td></tr>";
  }).join("")||'<tr><td colspan="6">No orders found.</td></tr>';
  document.querySelectorAll("[data-save-for]").forEach(b=>b.addEventListener("click",()=>saveAssignment(b.dataset.saveFor)));
+ document.querySelectorAll("[data-notify-for]").forEach(b=>b.addEventListener("click",()=>notifyAssigned(b.dataset.notifyFor)));
  message("ordersMsg",orders.length+" orders loaded. Assignments shown from saved records.");
+}
+function notifyAssigned(orderId){
+ const order=orders.find(o=>String(o.id)===String(orderId));
+ const memberId=assignments[orderId];
+ const member=members.find(m=>String(m.id)===String(memberId));
+ if(!order||!member){message("ordersMsg","Save an assigned family member first, then press Notify.");return}
+ const raw=String(member.whatsapp_number||"").replace(/[\\s()+-]/g,"");
+ const phone=raw.startsWith("91")&&raw.length===12?raw.slice(2):raw;
+ if(!/^[6-9][0-9]{9}$/.test(phone)){message("ordersMsg","WhatsApp number for "+member.member_name+" is not added yet. We will add the number in the final step.");return}
+ const customer=order.customers||{};
+ const details=["Sri Sakthi Kitchen - New Order Assignment","Assigned to: "+member.member_name,"Date: "+(order.order_date||""),"Company: "+(customer.company_name||"Not provided"),"Location: "+(customer.location||"Not provided"),"Customer contact: "+(customer.contact_number||"Not provided"),"Breakfast: "+Number(order.breakfast_qty||0),"Lunch: "+Number(order.lunch_qty||0),"Dinner: "+Number(order.dinner_qty||0),"Order total: "+money(order.total_amount),"Please contact the customer and coordinate this order."].join("\\n");
+ const url="https://wa.me/91"+phone+"?text="+encodeURIComponent(details);
+ window.open(url,"_blank","noopener,noreferrer");
+ message("ordersMsg","WhatsApp opened for "+member.member_name+". Review the message and tap Send in WhatsApp.");
 }
 async function saveAssignment(orderId){
  const select=document.querySelector('[data-member-for="'+orderId+'"]'),memberId=select?.value;
