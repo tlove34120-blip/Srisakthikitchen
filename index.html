@@ -52,6 +52,16 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 .dish-name{font-size:13px;line-height:1.5;font-weight:600}
 /* Subtle lime pointer-follow dot (desktop only) */
 .cursor-glow{position:fixed;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(200,243,29,.16),0 0 22px rgba(200,243,29,.65);pointer-events:none;z-index:9999;opacity:0;transform:translate(-50%,-50%);transition:opacity .2s ease,width .2s ease,height .2s ease}.cursor-glow.visible{opacity:.95}.cursor-glow.is-clicking{width:17px;height:17px}@media(pointer:coarse){.cursor-glow{display:none}}
+
+/* Compact side-dish layout: balanced grid with tighter item cards. */
+.side-dish-category{padding:16px}
+.side-dish-category .dish-category h4{margin-bottom:10px}
+.side-dish-category .dish-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.side-dish-category .dish-list li{padding:7px 10px 7px 22px;border-radius:8px;line-height:1.3}
+.side-dish-category .dish-name{font-size:12px;line-height:1.35}
+.side-dish-category .dish-list li:before{left:9px}
+@media(max-width:520px){.side-dish-category .dish-list{grid-template-columns:1fr}.side-dish-category{padding:13px}}
+
 </style>
 </head>
 <body>
@@ -119,10 +129,10 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 <li><span class="dish-name">Sri Sakthi Chicken Biryani Grand Combo</span></li><li><span class="dish-name">Sri Sakthi Mutton Biryani Grand Combo</span></li><li><span class="dish-name">Kongunadu Chicken Meals</span></li><li><span class="dish-name">Chettinad Chicken Meals</span></li><li><span class="dish-name">Pepper Chicken Meals</span></li><li><span class="dish-name">Mutton Chukka Meals</span></li><li><span class="dish-name">Fish Meals</span></li><li><span class="dish-name">Chicken Curry Meals</span></li>
 </ul></div>
 </div>
-<div class="dish-category" style="margin-top:16px"><h4>Non-Veg Side Dishes</h4><ul class="dish-list">
+<div class="dish-category side-dish-category" style="margin-top:16px"><h4>Non-Veg Side Dishes</h4><ul class="dish-list">
 <li><span class="dish-name">Boiled Egg</span></li><li><span class="dish-name">Egg Omelette</span></li><li><span class="dish-name">Egg Kalakki</span></li><li><span class="dish-name">Egg Podimas / Egg Bhurj</span></li><li><span class="dish-name">Egg Masala / Egg Gravy</span></li><li><span class="dish-name">Kudal Gravy / Boti Fry</span></li><li><span class="dish-name">Chicken Liver / Gizzard Fry</span></li><li><span class="dish-name">Ratha Poriyal</span></li><li><span class="dish-name">Chicken Kabab (Mini Pack)</span></li><li><span class="dish-name">Chicken 65 (Bone / Boneless)</span></li><li><span class="dish-name">Chilli Chicken (Dry / Gravy)</span></li><li><span class="dish-name">Pepper Chicken</span></li><li><span class="dish-name">Chicken Pallipalayam</span></li><li><span class="dish-name">Pichu Potta Kozhi</span></li><li><span class="dish-name">Chicken Manchurian</span></li><li><span class="dish-name">Chicken Lollipop</span></li><li><span class="dish-name">Grill Chicken</span></li><li><span class="dish-name">Alfaham Chicken</span></li><li><span class="dish-name">Tandoori Chicken</span></li><li><span class="dish-name">Chicken Tikka</span></li><li><span class="dish-name">Dragon Chicken</span></li><li><span class="dish-name">Honey Glazed / BBQ Chicken Wings</span></li><li><span class="dish-name">Butter Chicken Masala</span></li><li><span class="dish-name">Kadai Chicken</span></li><li><span class="dish-name">Chettinad Chicken Masala</span></li><li><span class="dish-name">Nattu Kozhi Varuval / Gravy</span></li><li><span class="dish-name">Kaadai Roast / Kaadai 65</span></li><li><span class="dish-name">Mutton Chukka / Chicken Chukka</span></li><li><span class="dish-name">Mutton Pepper Fry</span></li><li><span class="dish-name">Brain Fry</span></li><li><span class="dish-name">Fish Fry (Nethili / Sankara / Ayala)</span></li><li><span class="dish-name">Vanjaram Fish Fry</span></li>
 </ul></div>
-<div class="dish-category" style="margin-top:16px"><h4>Veg Side Dishes</h4><ul class="dish-list">
+<div class="dish-category side-dish-category" style="margin-top:16px"><h4>Veg Side Dishes</h4><ul class="dish-list">
 <li><span class="dish-name">Potato Fry</span></li><li><span class="dish-name">Gobi 65</span></li><li><span class="dish-name">Paneer 65</span></li><li><span class="dish-name">Mushroom Pepper Fry</span></li><li><span class="dish-name">Vegetable Kootu</span></li><li><span class="dish-name">Avial</span></li><li><span class="dish-name">Extra Seasonal Poriyal</span></li><li><span class="dish-name">Appalam</span></li>
 </ul></div>
 <p class="dish-note">Side dishes are listed separately and can be ordered as add-ons. Daily availability may vary; please enquire to confirm.</p>
