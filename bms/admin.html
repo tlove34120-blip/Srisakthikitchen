@@ -264,16 +264,18 @@ function renderOrders(){
  const c=o.customers||{};
  const phone=String(c.contact_number||"").replace(/\D/g,"");
  const isPending=String(o.status||"").toLowerCase()==="pending";
- const msg=[
+  const msg=[
   "Vanakkam "+(c.company_name||"")+"!",
   "Sri Sakthi Kitchen has received your daily meal order.",
   "Order date: "+(o.order_date||"—"),
+  "Breakfast: "+Number(o.breakfast_qty||0),
+  "Lunch: "+Number(o.lunch_qty||0),
+  "Dinner: "+Number(o.dinner_qty||0),
   "",
   "Please reply to confirm your order. Our team will contact you if any details need clarification.",
   "Thank you,",
   "Sri Sakthi Kitchen"
- ].join("\n");
- const waLink=isPending&&/^[6-9][0-9]{9}$/.test(phone)
+ ].join("\n"); const waLink=isPending&&/^[6-9][0-9]{9}$/.test(phone)
   ? '<a class="btn whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/91'+phone+'?text='+encodeURIComponent(msg)+'">WhatsApp</a>'
   : (isPending?'<span class="disabled-action" title="Check this customer mobile number">Check number</span>':'<span class="muted">—</span>');
  return "<tr><td>"+esc(o.order_date)+"</td><td>"+esc(c.company_name||"—")+"<br><small>"+esc(c.location||"")+"</small></td><td>"+esc(c.contact_number||"—")+"</td><td>"+Number(o.breakfast_qty||0)+"</td><td>"+Number(o.lunch_qty||0)+"</td><td>"+Number(o.dinner_qty||0)+"</td><td>"+money(o.total_amount)+"</td><td>"+esc(o.status||"Pending")+"</td><td>"+esc(o.payment_status||"Pending")+"</td><td>"+waLink+"</td></tr>";
