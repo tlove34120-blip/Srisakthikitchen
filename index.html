@@ -158,6 +158,21 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
   font-weight:700;
   line-height:1.3;
 }
+/* Keep the three breakfast menu cards on one clean, equal bottom line. */
+#breakfast-menu #breakfast-dishes .dish-categories{
+  grid-auto-rows:1fr;
+  align-items:stretch;
+}
+#breakfast-menu #breakfast-dishes .dish-categories>.dish-category{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:100%;
+  box-sizing:border-box;
+}
+#breakfast-menu #breakfast-dishes .dish-categories>.dish-category>.dish-list{
+  flex:0 0 auto;
+}
 /* Balanced text-only breakfast columns: distribute dishes to avoid empty middle space. */
 #breakfast-menu #breakfast-dishes .dish-categories{
   display:grid;
@@ -318,9 +333,9 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 </div>
 <section class="breakfast-tab-panel" id="breakfast-dishes" role="tabpanel">
 <div class="dish-categories">
-<div class="dish-category"><h4>Idli & Dosa</h4><ul class="dish-list"><li><span class="dish-name">Soft Idli</span></li><li><span class="dish-name">Mini Sambar Idli</span></li><li><span class="dish-name">Plain Dosa</span></li><li><span class="dish-name">Podi Dosa</span></li><li><span class="dish-name">Onion Dosa</span></li><li><span class="dish-name">Kal Dosa</span></li><li><span class="dish-name">Set Dosa</span></li><li><span class="dish-name">Served with Coconut Chutney, Tomato Chutney, Mint Chutney & Sambar</span></li><li><span class="dish-name">Sweet Pongal</span></li></ul></div>
+<div class="dish-category"><h4>Idli & Dosa</h4><ul class="dish-list"><li><span class="dish-name">Soft Idli</span></li><li><span class="dish-name">Mini Sambar Idli</span></li><li><span class="dish-name">Plain Dosa</span></li><li><span class="dish-name">Podi Dosa</span></li><li><span class="dish-name">Onion Dosa</span></li><li><span class="dish-name">Kal Dosa</span></li><li><span class="dish-name">Set Dosa</span></li><li><span class="dish-name">Served with Coconut Chutney, Tomato Chutney, Mint Chutney & Sambar</span></li></ul></div>
 <div class="dish-category"><h4>Traditional Breakfast</h4><ul class="dish-list"><li><span class="dish-name">Poori with Potato Masala</span></li><li><span class="dish-name">Appam with Kadala Curry</span></li><li><span class="dish-name">Idiyappam with Coconut Milk</span></li><li><span class="dish-name">Kuzhi Paniyaram</span></li><li><span class="dish-name">Served with suitable chutneys & Sambar</span></li></ul><h5 class="breakfast-subheading">Vada Varieties</h5><ul class="dish-list"><li><span class="dish-name">Medhu Vada</span></li><li><span class="dish-name">Paruppu Vada</span></li><li><span class="dish-name">Onion Vada</span></li><li><span class="dish-name">Keerai Vada</span></li></ul></div>
-<div class="dish-category"><h4>Sweets & Traditional Desserts</h4><ul class="dish-list"><li><span class="dish-name">Tender Coconut Payasam</span></li><li><span class="dish-name">Pineapple Kesari / Mango Kesari</span></li><li><span class="dish-name">Ghee Mysore Pak</span></li><li><span class="dish-name">Badam Halwa / Carrot Halwa</span></li><li><span class="dish-name">Sakkarai Pongal with Ghee & Cashews</span></li><li><span class="dish-name">Sweet Sevai / Thengai Paal Sevai</span></li><li><span class="dish-name">Mini Jangiri</span></li><li><span class="dish-name">Gulab Jamun</span></li></ul></div>
+<div class="dish-category"><h4>Sweets & Traditional Desserts</h4><ul class="dish-list"><li><span class="dish-name">Pineapple Kesari / Mango Kesari</span></li><li><span class="dish-name">Ghee Mysore Pak</span></li><li><span class="dish-name">Badam Halwa / Carrot Halwa</span></li><li><span class="dish-name">Sakkarai Pongal with Ghee & Cashews</span></li><li><span class="dish-name">Sweet Sevai / Thengai Paal Sevai</span></li><li><span class="dish-name">Mini Jangiri</span></li><li><span class="dish-name">Gulab Jamun</span></li></ul></div>
 
 </div>
 <p class="dish-note">Coconut, tomato and mint chutneys with sambar are served alongside suitable breakfast dishes.</p>
