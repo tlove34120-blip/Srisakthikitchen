@@ -106,6 +106,47 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 @media(max-width:520px){.side-dish-category .dish-list{grid-template-columns:1fr}.side-dish-category{padding:13px}}
 
 
+
+/* Dinner menu: equal-width side-by-side cards, natural content height, no stretched empty panel. */
+#dinner-menu .dinner-main-categories{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:12px;
+}
+#dinner-menu .dinner-main-categories>.dish-category{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:auto;
+  align-self:start;
+}
+#dinner-menu .dinner-main-categories>.indo-parotta-card{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  column-gap:16px;
+}
+#dinner-menu .indo-parotta-card>h4{grid-column:1/-1}
+#dinner-menu .indo-parotta-card .dish-subcategory{min-width:0;align-self:start}
+#dinner-menu .indo-parotta-card .dish-subcategory+.dish-subcategory{
+  margin:0;padding:0 0 0 14px;border:0;border-left:1px solid rgba(255,255,255,.12)
+}
+#dinner-menu .dinner-main-categories>.dish-category:not(.indo-parotta-card) .dish-list{
+  display:grid;grid-template-columns:1fr;gap:6px
+}
+#dinner-menu .dinner-main-categories>.dish-category:not(.indo-parotta-card) .dish-list li{
+  box-sizing:border-box;min-width:0;padding:7px 10px 7px 20px;font-size:12px;line-height:1.35
+}
+@media(max-width:680px){
+  #dinner-menu .dinner-main-categories{grid-template-columns:1fr}
+  #dinner-menu .dinner-main-categories>.indo-parotta-card{grid-column:1;grid-template-columns:1fr}
+  #dinner-menu .indo-parotta-card>h4{grid-column:1}
+  #dinner-menu .indo-parotta-card .dish-subcategory+.dish-subcategory{
+    margin-top:10px;padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)
+  }
+}
 /* Final screenshot-based alignment pass: equal cards, full-width feature card, no unused columns. */
 #lunch-menu .lunch-main-categories{
   grid-template-columns:repeat(3,minmax(0,1fr));
