@@ -72,7 +72,15 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 #dinner-menu .dinner-main-categories .indo-parotta-card .dish-list li{font-size:11px;padding:6px 8px 6px 19px;line-height:1.3}
 @media(max-width:900px){#lunch-menu .indo-parotta-card{grid-column:1/-1}}
 @media(max-width:560px){#lunch-menu .indo-parotta-card{grid-template-columns:1fr}#lunch-menu .indo-parotta-card .dish-subcategory+.dish-subcategory{margin-top:10px;padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}#dinner-menu .dinner-main-categories{grid-template-columns:1fr}#dinner-menu .dinner-main-categories .indo-parotta-card{grid-column:1;grid-template-columns:1fr}#dinner-menu .dinner-main-categories .indo-parotta-card>h4{grid-column:1}#dinner-menu .dinner-main-categories .indo-parotta-card .dish-subcategory+.dish-subcategory{margin-top:10px;padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
-/* Dinner layout: stack Rice above Indo-Chinese & Parotta in the right column. */
+/* Final dinner balance: distribute Chinese items to the shorter left column. */
+#dinner-menu .dinner-main-categories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+#dinner-menu .dinner-left-stack,#dinner-menu .dinner-right-stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+#dinner-menu .dinner-left-stack>.dish-category,#dinner-menu .dinner-right-stack>.dish-category{min-width:0}
+#dinner-menu .dinner-chinese-card h5{font-size:12px;color:var(--lime);margin:0 0 7px}
+#dinner-menu .dinner-chinese-card .dish-list,#dinner-menu .dinner-parotta-card .dish-list{gap:6px}
+#dinner-menu .dinner-chinese-card .dish-list li,#dinner-menu .dinner-parotta-card .dish-list li{padding:6px 8px 6px 19px;font-size:11px;line-height:1.3}
+@media(max-width:560px){#dinner-menu .dinner-main-categories{grid-template-columns:1fr}#dinner-menu .dinner-left-stack,#dinner-menu .dinner-right-stack{gap:10px}}
+
 #dinner-menu .dinner-main-categories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
 #dinner-menu .dinner-idli-card{grid-column:1;grid-row:1;}
 #dinner-menu .dinner-right-stack{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -390,20 +398,22 @@ footer{background:#03070c;padding:38px 0;color:#9eacb0}.footer-inner{display:gri
 <div class="dish-panel" id="dinner-menu" hidden tabindex="-1">
 <div class="dish-panel-head"><div><h3>Dinner Menu</h3><p>Freshly prepared tiffin, rice and dinner favourites.</p></div><button class="dish-close" type="button" data-close-menu>Close ✕</button></div>
 <div class="dish-categories dinner-main-categories">
+<div class="dinner-left-stack">
 <div class="dish-category dinner-idli-card"><h4>Idli & Dosa</h4><ul class="dish-list">
 <li><span class="dish-name">Regular Steamed Idli / Mallipoo Idli</span></li><li><span class="dish-name">Sambar Mini Idli</span></li><li><span class="dish-name">Ghee Podi Idli / Ghee Podi Thatte Idli</span></li><li><span class="dish-name">Idli with Non-Veg Gravy / Paya</span></li><li><span class="dish-name">Plain Dosa / Kal Dosa</span></li><li><span class="dish-name">Masala Dosa</span></li><li><span class="dish-name">Ghee Roast</span></li><li><span class="dish-name">Podi Dosa</span></li><li><span class="dish-name">Onion Uthappam</span></li><li><span class="dish-name">Egg Dosa / Kari Dosa</span></li><li><span class="dish-name">Idiyappam (with Coconut Milk / Paya)</span></li><li><span class="dish-name">Appam (with Stew / Paya)</span></li>
 </ul><p class="dish-note">Served with Coconut Chutney, Tomato Chutney, Mint Chutney &amp; Sambar.</p></div>
+<div class="dish-category dinner-chinese-card"><h4>Indo-Chinese &amp; Parotta Specials</h4><h5>Chinese Specials</h5><ul class="dish-list">
+<li><span class="dish-name">Veg Fried Rice</span></li><li><span class="dish-name">Egg Fried Rice</span></li><li><span class="dish-name">Chicken Fried Rice</span></li><li><span class="dish-name">Schezwan Veg Fried Rice</span></li><li><span class="dish-name">Schezwan Egg Fried Rice</span></li><li><span class="dish-name">Schezwan Chicken Fried Rice</span></li><li><span class="dish-name">Veg Noodles</span></li><li><span class="dish-name">Egg Noodles</span></li><li><span class="dish-name">Chicken Noodles</span></li><li><span class="dish-name">Schezwan Veg Noodles</span></li><li><span class="dish-name">Schezwan Egg Noodles</span></li><li><span class="dish-name">Schezwan Chicken Noodles</span></li>
+</ul></div>
+</div>
 <div class="dinner-right-stack">
 <div class="dish-category"><h4>Rice & Biryani Specials</h4><ul class="dish-list">
 <li><span class="dish-name">Chicken Biryani (Dum / Seeraga Samba)</span></li><li><span class="dish-name">Mutton Biryani</span></li><li><span class="dish-name">Plain Biryani</span></li><li><span class="dish-name">Egg Biryani / Veg Biryani</span></li>
 </ul></div>
-<div class="dish-category indo-parotta-card"><h4>Indo-Chinese &amp; Parotta Specials</h4>
-<div class="dish-subcategory"><h5>Parotta & Indian Breads</h5><ul class="dish-list">
+<div class="dish-category dinner-parotta-card"><h4>Parotta & Indian Breads</h4><ul class="dish-list">
 <li><span class="dish-name">Malabar Parotta / Plain Parotta</span></li><li><span class="dish-name">Madurai Bun Parotta</span></li><li><span class="dish-name">Nool Parotta</span></li><li><span class="dish-name">Coin Parotta</span></li><li><span class="dish-name">Veechu Parotta</span></li><li><span class="dish-name">Egg Veechu Parotta</span></li><li><span class="dish-name">Egg Kothu Parotta</span></li><li><span class="dish-name">Chicken Kothu Parotta</span></li><li><span class="dish-name">Mutton Kothu Parotta</span></li><li><span class="dish-name">Veg / Paneer Kothu Parotta</span></li><li><span class="dish-name">Ceylon Parotta (Egg / Chicken / Mutton)</span></li><li><span class="dish-name">Kizhi Parotta (Chicken / Mutton / Veg)</span></li><li><span class="dish-name">Chilli Parotta</span></li><li><span class="dish-name">Chapati / Phulka</span></li><li><span class="dish-name">Butter Naan</span></li><li><span class="dish-name">Garlic Naan</span></li><li><span class="dish-name">Tandoori Roti / Kulcha</span></li>
 </ul></div>
-<div class="dish-subcategory"><h5>Chinese Specials</h5><ul class="dish-list">
-<li><span class="dish-name">Veg Fried Rice</span></li><li><span class="dish-name">Egg Fried Rice</span></li><li><span class="dish-name">Chicken Fried Rice</span></li><li><span class="dish-name">Schezwan Veg Fried Rice</span></li><li><span class="dish-name">Schezwan Egg Fried Rice</span></li><li><span class="dish-name">Schezwan Chicken Fried Rice</span></li><li><span class="dish-name">Veg Noodles</span></li><li><span class="dish-name">Egg Noodles</span></li><li><span class="dish-name">Chicken Noodles</span></li><li><span class="dish-name">Schezwan Veg Noodles</span></li><li><span class="dish-name">Schezwan Egg Noodles</span></li><li><span class="dish-name">Schezwan Chicken Noodles</span></li>
-</ul></div></div>
+</div>
 </div>
 </div><p class="dish-note">Dinner specials are subject to daily preparation and advance confirmation.</p>
 </div>
