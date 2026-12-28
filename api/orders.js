@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     const lunch = Number(body.lunch || 0);
     const dinner = Number(body.dinner || 0);
 
-    if (!company || !location || !/^\+?[0-9]{10,15}$/.test(phone)) {
+    if (!company || !location || !/^[0-9]{10}$/.test(phone)) {
       return res.status(400).json({ error: "Enter a valid company name, location and contact number." });
     }
     if (![breakfast, lunch, dinner].every(n => Number.isInteger(n) && n >= 0) ||
