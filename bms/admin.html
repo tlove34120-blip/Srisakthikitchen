@@ -71,10 +71,10 @@ th{color:#6e6258;background:#faf8f4}
 
 <div class="card">
  <div class="top">
-  <h2>Monthly Invoice Generator</h2>
+  <h2>Half-Month Invoice Generator</h2>
   <button id="refreshAll" class="secondary">Refresh All</button>
  </div>
- <p class="muted">Select a company and billing month to generate one invoice for all eligible unbilled orders.</p>
+ <p class="muted">Select a company, month and billing period. Generate separate invoices for days 1–15 and 16–month-end.</p>
  <div class="grid">
   <div>
    <label>Company</label>
@@ -84,9 +84,16 @@ th{color:#6e6258;background:#faf8f4}
    <label>Billing Month</label>
    <input type="month" id="billingMonth">
   </div>
+  <div>
+   <label>Billing Period</label>
+   <select id="billingHalf">
+    <option value="first">First Half (1–15)</option>
+    <option value="second">Second Half (16–Month End)</option>
+   </select>
+  </div>
  </div>
  <div class="actions">
-  <button id="generateBtn">Generate Monthly Invoice</button>
+  <button id="generateBtn">Generate Half-Month Invoice</button>
  </div>
  <div id="invoiceMsg" class="status">Select a company and month.</div>
 </div>
@@ -288,12 +295,12 @@ async function generateInvoice(){
  const customerId=$("customerSelect").value;
  const month=$("billingMonth").value;
  if(!customerId||!month){setMsg("invoiceMsg","Select company and billing month first.");return}
- const monthDate=month+"-01";
+ const periodStart=month+"-"+($("billingHalf").value==="second"?"16":"01");
  $("generateBtn").disabled=true;
- setMsg("invoiceMsg","Generating monthly invoice...");
+ setMsg("invoiceMsg","Generating half-month invoice...");
  try{
-  const {data,error}=await db.rpc("generate_monthly_invoice",{
-   p_customer_id:customerId,p_month:monthDate
+  const {data,error}=await db.rpc("generate_half_month_invoice",{
+   p_customer_id:customerId,p_period_start:periodStart
   });
   if(error)throw error;
   if(!data?.success){
@@ -458,13 +465,11 @@ function shareInvoiceWhatsApp(){
  const inv=selectedInvoice;
  if(!inv){setMsg("invoiceDetailMsg","Select an invoice first.");return}
  const message=[
-  "Sri Sakthi Kitchen — Monthly Food Supply Invoice",
+  "Sri Sakthi Kitchen — Food Supply Invoice",
   "Invoice: "+(inv.invoice_number||""),
   "Company: "+(inv.company_name||""),
   "Billing period: "+(inv.billing_period_start||"")+" to "+(inv.billing_period_end||""),
   "Invoice total: "+money(inv.total_amount),
-  "Verified paid: "+money(inv.paid_amount),
-  "Outstanding: "+money(inv.balance_amount),
   "Due date: "+(inv.due_date||"—"),
   "",
   "Please find the invoice PDF attached. Thank you."
@@ -502,7 +507,7 @@ async function showInvoice(id){
  }).join("")||'<tr><td colspan="5">No linked orders.</td></tr>';
 
  $("printTotal").textContent="Invoice Total: "+money(inv.total_amount);
- $("printBalance").textContent="Paid: "+money(inv.paid_amount)+" | Outstanding: "+money(inv.balance_amount);
+ $("printBalance").textContent="";
  $("printBtn").disabled=false;
  $("shareInvoiceBtn").disabled=false;
  setMsg("invoiceDetailMsg","Invoice loaded. Use Print / Save PDF.");
