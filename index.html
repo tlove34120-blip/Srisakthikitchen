@@ -1,182 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sri Sakthi Kitchen - Food Order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#245b45">
+<title>Sri Sakthi Kitchen | Fresh Daily Meals & Catering</title>
+<meta name="description" content="Sri Sakthi Kitchen - Breakfast, lunch, dinner and company food enquiries in Perundurai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#100d0b;color:white;
- font-family:'DM Sans',sans-serif;
-}
-.hero{
- text-align:center;padding:35px 15px;
- background:linear-gradient(120deg,#21130d,#50321e);
-}
-.hero h1{
- color:#edcc88;font:700 34px 'Playfair Display';
- margin:10px 0;
-}
-.hero p{color:#d4c2a8}
-.container{max-width:650px;margin:35px auto;padding:15px}
-.form-box{
- background:#1d1712;border:1px solid #80633d;
- border-radius:18px;padding:28px;
-}
-h2{color:#edcc88;font:600 24px 'Playfair Display'}
-label{
- display:block;color:#e6c887;font-weight:600;
- font-size:13px;margin:16px 0 7px;
-}
-input{
- width:100%;padding:14px;border-radius:9px;
- border:1px solid #715737;background:#100d0b;
- color:white;font-size:15px;outline:none;
-}
-input:focus{border-color:#edcc88}
-.meals{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-top:15px;
-}
-.meal{
- background:#302116;border:1px solid #80633d;
- padding:14px 9px;border-radius:12px;text-align:center;
-}
-.meal label{margin:0 0 12px;font-size:12px}
-.meal input{text-align:center;font-weight:bold}
-button{
- width:100%;margin-top:25px;padding:16px;
- border:0;border-radius:10px;
- background:linear-gradient(100deg,#b88a43,#f2d48e);
- color:#20150b;font-weight:700;font-size:15px;
- cursor:pointer;
-}
-#message{text-align:center;color:#edcc88;font-size:14px}
-@media(max-width:480px){
- .container{padding:12px}
- .form-box{padding:18px}
- .meals{gap:7px}
- .meal{padding:12px 5px}
- .meal label{font-size:10px}
- .hero h1{font-size:28px}
-}
+:root{--green:#245b45;--sand:#e8d9be;--purple:#8b35d1;--ink:#18251f;--paper:#fbf8f1;--muted:#68736c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+a{color:inherit}.topbar{background:var(--green);color:var(--sand);padding:12px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.hero{background:linear-gradient(135deg,var(--green),#173c2d);color:var(--sand);padding:72px 20px 64px;text-align:center}
+.hero .eyebrow{color:#f0d6fa;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif}.hero h1{font-size:clamp(38px,7vw,68px);margin:14px 0 10px;color:white}.hero p{max-width:650px;margin:0 auto 25px;line-height:1.7;color:#f4e9d6}
+.cta{display:inline-block;background:var(--purple);color:white;text-decoration:none;padding:13px 23px;border-radius:999px;font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--sand);display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:13px 10px;box-shadow:0 3px 12px #18251f12}
+nav a{text-decoration:none;color:var(--green);font-size:13px;font-weight:700}
+.wrap{width:min(1100px,92%);margin:auto}.section{padding:62px 0}.section-head{text-align:center;margin-bottom:30px}.section-head .eyebrow{color:var(--purple);font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase}.section-head h2{font-size:clamp(30px,4vw,42px);color:var(--green);margin:8px 0}.section-head p{color:var(--muted);margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.menu-card{background:white;border:1px solid #e6ddce;border-radius:18px;padding:25px;box-shadow:0 8px 25px #18251f08}.menu-card h3{margin:0 0 14px;color:var(--green);font-size:24px}.menu-card ul{margin:0;padding-left:20px;columns:2;column-gap:25px}.menu-card li{padding:5px 0;break-inside:avoid;color:#3d4942;font-size:14px;line-height:1.45}.menu-card .note{color:var(--purple);font-size:12px;font-weight:700;margin-top:14px}
+.special{background:var(--sand)}.special .menu-card{border-top:4px solid var(--purple)}
+.order-panel{background:var(--green);color:var(--sand);border-radius:22px;padding:30px}.order-panel h2{font-size:32px;color:white;margin:0 0 8px}.order-panel p{color:#f1e5d2;line-height:1.6}
+form{background:white;color:var(--ink);border-radius:18px;padding:25px;margin-top:22px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field label{display:block;font-weight:700;font-size:13px;margin:0 0 7px;color:var(--green)}input{width:100%;padding:13px;border:1px solid #d8d2c8;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}input:focus{outline:2px solid #8b35d155;border-color:var(--purple)}.meal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.meal{background:#f8f3e9;border:1px solid #e8d9be;border-radius:12px;padding:14px}.meal label{display:block;color:var(--green);font-weight:700;font-size:12px;margin-bottom:8px}.submit{border:0;background:var(--purple);color:white;border-radius:10px;padding:15px 20px;font:700 15px 'DM Sans';width:100%;margin-top:20px;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}#message{min-height:22px;color:var(--green);font-weight:700;font-size:14px}.contact{text-align:center;color:var(--muted);line-height:1.8}.contact a{color:var(--purple);font-weight:700}footer{background:#173c2d;color:var(--sand);padding:25px;text-align:center;font-size:13px}
+@media(max-width:700px){.menu-grid{grid-template-columns:1fr}.menu-card ul{columns:1}.field-grid{grid-template-columns:1fr}.hero{padding:55px 18px}.section{padding:45px 0}nav{gap:14px}.meal-grid{gap:7px}.meal{padding:10px 7px}.meal label{font-size:11px}.order-panel{padding:20px}}
 </style>
 </head>
-
 <body>
-
+<div class="topbar"><span>SRI SAKTHI KITCHEN</span><span>Perundurai, Tamil Nadu · Call: 8122870016</span></div>
 <header class="hero">
- <h1>SRI SAKTHI KITCHEN</h1>
- <p>Daily Company Food Order Enquiry</p>
+<div class="eyebrow">Freshly prepared · Daily meals · Catering</div>
+<h1>SRI SAKTHI KITCHEN</h1>
+<p>Traditional South Indian favourites, satisfying company meals and special catering — prepared with care for your everyday dining.</p>
+<a class="cta" href="#menu">Explore Our Menu</a>
 </header>
-
-<main class="container">
- <section class="form-box">
-  <h2>Place Your Food Order</h2>
-
-  <form id="foodForm">
-
-   <label>Company Name *</label>
-   <input name="company_name" required placeholder="Enter company name">
-
-   <label>Company Location *</label>
-   <input name="location" required placeholder="Enter delivery location">
-
-   <label>Contact Number *</label>
-   <input name="mobile" type="tel" required
-   inputmode="numeric" placeholder="Enter mobile number">
-
-   <h2>Daily Meal Quantity</h2>
-
-   <div class="meals">
-    <div class="meal">
-     <label>BREAKFAST</label>
-     <input name="breakfast" type="number" min="0" step="1" value="0">
-    </div>
-
-    <div class="meal">
-     <label>LUNCH</label>
-     <input name="lunch" type="number" min="0" step="1" value="0">
-    </div>
-
-    <div class="meal">
-     <label>DINNER</label>
-     <input name="dinner" type="number" min="0" step="1" value="0">
-    </div>
-   </div>
-
-   <p id="message" role="status" aria-live="polite"></p>
-
-   <button type="submit">SUBMIT FOOD ENQUIRY →</button>
-
-  </form>
- </section>
+<nav aria-label="Main navigation"><a href="#menu">MENU</a><a href="#breakfast">BREAKFAST</a><a href="#lunch">LUNCH</a><a href="#specials">SPECIALS</a><a href="#enquiry">FOOD ENQUIRY</a></nav>
+<main>
+<section class="section wrap" id="menu">
+<div class="section-head"><div class="eyebrow">Our kitchen selections</div><h2>Our Menu</h2><p>Fresh favourites for breakfast, lunch and dinner.</p></div>
+<div class="menu-grid">
+<article class="menu-card" id="breakfast"><h3>Breakfast</h3><ul>
+<li>Soft Idli</li><li>Mini Sambar Idli</li><li>Plain Dosa</li><li>Podi Dosa</li><li>Onion Dosa</li><li>Kal Dosa</li><li>Set Dosa</li><li>Poori with Potato Masala</li><li>Appam with Kadala Curry</li><li>Idiyappam with Coconut Milk</li><li>Kuzhi Paniyaram</li><li>Sweet Pongal</li>
+</ul><div class="note">Served with chutneys and sambar</div></article>
+<article class="menu-card"><h3>Vada Varieties</h3><ul>
+<li>Medhu Vada</li><li>Paruppu Vada</li><li>Onion Vada</li><li>Keerai Vada</li><li>Vazhaipoo Vada</li><li>Vada Curry</li>
+</ul><div class="note">Traditional South Indian snacks</div></article>
+<article class="menu-card" id="lunch"><h3>Lunch</h3><ul>
+<li>Veg Meals</li><li>Non-Veg Meals</li><li>Sri Sakthi Kitchen Special Grand Lunch</li><li>Nattu Kozhi Kuzhambu – Kongu Style</li><li>Arisi Paruppu Sadam</li>
+</ul><div class="note">Homestyle flavours and hearty meals</div></article>
+<article class="menu-card"><h3>Sweets & Payasam</h3><ul>
+<li>Tender Coconut Payasam</li><li>Paruppu Payasam</li><li>Semiya Payasam</li><li>Pal Payasam</li>
+</ul><div class="note">Traditional sweet selections</div></article>
+</div>
+</section>
+<section class="section special" id="specials"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Evening & dinner favourites</div><h2>Indo-Chinese & Parotta Specials</h2><p>Popular choices for a satisfying evening meal.</p></div>
+<div class="menu-grid">
+<article class="menu-card"><h3>Parotta Specials</h3><ul><li>Parotta</li><li>Parotta with curry</li></ul></article>
+<article class="menu-card"><h3>Indo-Chinese</h3><ul><li>Chinese Rice</li><li>Noodles</li></ul></article>
+</div>
+</div></section>
+<section class="section wrap" id="enquiry">
+<div class="order-panel"><h2>Company Food Order Enquiry</h2><p>Share your company details and daily meal quantities. Our team will contact you to confirm your enquiry.</p>
+<form id="foodForm">
+<div class="field-grid">
+<div class="field"><label for="company">Company Name *</label><input id="company" name="company_name" required maxlength="120" placeholder="Enter company name"></div>
+<div class="field"><label for="location">Company Location *</label><input id="location" name="location" required maxlength="160" placeholder="Enter delivery location"></div>
+<div class="field"><label for="mobile">Contact Number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" maxlength="10" minlength="10" required placeholder="10-digit mobile number"></div>
+</div>
+<div class="meal-grid">
+<div class="meal"><label for="breakfastQty">BREAKFAST</label><input id="breakfastQty" name="breakfast" type="number" min="0" max="999" step="1" value="0" required></div>
+<div class="meal"><label for="lunchQty">LUNCH</label><input id="lunchQty" name="lunch" type="number" min="0" max="999" step="1" value="0" required></div>
+<div class="meal"><label for="dinnerQty">DINNER</label><input id="dinnerQty" name="dinner" type="number" min="0" max="999" step="1" value="0" required></div>
+</div>
+<p id="message" role="status" aria-live="polite"></p>
+<button class="submit" type="submit">SUBMIT FOOD ENQUIRY</button>
+</form></div>
+</section>
+<section class="section wrap contact"><h2>Visit or Contact Us</h2><p>Opp. Sellandiamman Koil, Kunnathur Road,<br>Perundurai – 638052</p><p><a href="tel:8122870016">8122870016</a> · <a href="https://maps.app.goo.gl/TNy22cBLxWB5N8M7" target="_blank" rel="noopener">View Location</a></p></section>
 </main>
-
+<footer>© <span id="year"></span> Sri Sakthi Kitchen. All rights reserved.</footer>
 <script>
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("mobile").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,10)});
 document.getElementById("foodForm").addEventListener("submit",async function(e){
  e.preventDefault();
-
- const form=e.currentTarget;
- const data=Object.fromEntries(new FormData(form));
-
- data.breakfast=Number(data.breakfast||0);
- data.lunch=Number(data.lunch||0);
- data.dinner=Number(data.dinner||0);
-
- const msg=document.getElementById("message");
- const btn=form.querySelector("button");
-
- if(data.mobile.replace(/\D/g,"").length<10){
-  msg.textContent="Please enter a valid mobile number.";
-  return;
- }
-
- if(data.breakfast+data.lunch+data.dinner===0){
-  msg.textContent="Please enter at least one meal quantity.";
-  return;
- }
-
- btn.disabled=true;
- btn.textContent="SUBMITTING...";
-
+ const form=e.currentTarget, data=Object.fromEntries(new FormData(form));
+ const msg=document.getElementById("message"),btn=form.querySelector("button");
+ data.mobile=String(data.mobile||"").replace(/\D/g,"");
+ data.breakfast=Number(data.breakfast||0);data.lunch=Number(data.lunch||0);data.dinner=Number(data.dinner||0);
+ if(!/^[0-9]{10}$/.test(data.mobile)){msg.textContent="Please enter exactly 10 digits for the contact number.";return}
+ if(![data.breakfast,data.lunch,data.dinner].every(n=>Number.isInteger(n)&&n>=0)){msg.textContent="Please enter valid whole-number meal quantities.";return}
+ if(data.breakfast+data.lunch+data.dinner===0){msg.textContent="Please enter at least one meal quantity.";return}
+ btn.disabled=true;btn.textContent="SUBMITTING...";
  try{
-  const response=await fetch("/api/orders",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(data)
-  });
-
+  const response=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   const result=await response.json();
-  if(!response.ok)throw new Error(result.error);
-
-  msg.textContent="Order submitted successfully! Order: "+result.order_number;
-
-  const message=
-`SRI SAKTHI KITCHEN - FOOD ENQUIRY
-Order: ${result.order_number}
-Company: ${data.company_name}
-Location: ${data.location}
-Contact: ${data.mobile}
-Breakfast: ${data.breakfast}
-Lunch: ${data.lunch}
-Dinner: ${data.dinner}`;
-
-  window.open("https://wa.me/918122870016?text="+encodeURIComponent(message),"_blank");
+  if(!response.ok)throw new Error(result.error||"Order submission failed.");
+  msg.textContent="Enquiry submitted successfully. Reference: "+result.order_number;
+  const wa="SRI SAKTHI KITCHEN - FOOD ENQUIRY\nReference: "+result.order_number+"\nCompany: "+data.company_name+"\nLocation: "+data.location+"\nContact: "+data.mobile;
+  window.open("https://wa.me/918122870016?text="+encodeURIComponent(wa),"_blank","noopener");
   form.reset();
-
- }catch(error){
-  msg.textContent=error.message||"Order submission failed. Please try again.";
- }finally{
-  btn.disabled=false;
-  btn.textContent="SUBMIT FOOD ENQUIRY →";
- }
+ }catch(error){msg.textContent=error.message||"Order submission failed. Please try again."}
+ finally{btn.disabled=false;btn.textContent="SUBMIT FOOD ENQUIRY"}
 });
 </script>
-
 </body>
 </html>
