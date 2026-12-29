@@ -314,6 +314,17 @@ footer{background:#050D12;padding:38px 0;color:#C8D0CC}.footer-inner{display:gri
 }
 
 .gallery-film{width:100%!important;overflow:hidden!important;position:relative!important;margin-top:8px!important;padding:4px 0 12px!important;mask-image:linear-gradient(90deg,transparent,black 3%,black 97%,transparent)!important}.gallery-track{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;width:max-content!important;min-width:0!important;animation:galleryMarquee 48s linear infinite!important;will-change:transform!important}.gallery-track:hover{animation-play-state:paused!important}.gallery-track figure{flex:0 0 300px!important;width:300px!important;min-width:300px!important;height:230px!important;margin:0!important}.gallery-track figure[aria-hidden="true"]{pointer-events:none!important}@keyframes galleryMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(max-width:620px){.gallery-track{gap:12px!important;animation-duration:38s!important}.gallery-track figure{flex-basis:78vw!important;width:78vw!important;min-width:78vw!important;height:190px!important}}@media(prefers-reduced-motion:reduce){.gallery-track{animation:none!important;transform:none!important}}
+
+/* Dish photo preview: opens only when a dish name is tapped. */
+.dish-photo-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(7px)}
+.dish-photo-modal[hidden]{display:none}
+.dish-photo-card{position:relative;width:min(92vw,620px);max-height:90vh;overflow:auto;border:1px solid rgba(200,245,0,.45);border-radius:18px;background:#0B202B;box-shadow:0 24px 70px rgba(0,0,0,.5);padding:16px}
+.dish-photo-card h3{margin:2px 48px 14px 2px;color:#F7F8F5;font:700 25px var(--serif)}
+.dish-photo-card img{display:block;width:100%;max-height:62vh;object-fit:cover;border-radius:12px;background:#142b35}
+.dish-photo-close{position:absolute;right:14px;top:12px;border:1px solid rgba(200,245,0,.45);border-radius:50%;width:38px;height:38px;background:#071923;color:#C8F500;font-size:20px;cursor:pointer}
+.dish-list li .dish-name{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(200,245,0,.3);text-underline-offset:3px}
+.dish-list li .dish-name:focus-visible{outline:2px solid #C8F500;outline-offset:3px;border-radius:3px}
+
 </style>
 </head>
 <body>
@@ -452,6 +463,15 @@ footer{background:#050D12;padding:38px 0;color:#C8D0CC}.footer-inner{display:gri
 <section class="contact-strip" id="contact"><div class="wrap contact-inner"><div><h2>Good Food. Good Mood.</h2><p>Sri Sakthi Kitchen · Perundurai, Erode, Tamil Nadu</p></div><a class="btn dark-btn" href="https://maps.app.goo.gl/TNy22cBLxWBtxN8M7" target="_blank" rel="noopener">Find Our Location ↗</a></div></section>
 </main>
 <footer><div class="wrap footer-inner"><div class="footer-about"><div class="footer-brand">SRI SAKTHI KITCHEN</div><small>Authentic Homemade Taste · Perundurai, Erode, Tamil Nadu</small><p>Fresh meal enquiries, corporate food supply and food for family celebrations.</p></div><div class="footer-contact"><strong>CONTACT</strong><a href="mailto:Srisakthikitchen16@gmail.com">Srisakthikitchen16@gmail.com</a><span>Perundurai · Erode · Tamil Nadu</span></div><div class="footer-copy"><small>© <span id="year"></span> Sri Sakthi Kitchen. All rights reserved.</small></div></div></footer>
+
+<div class="dish-photo-modal" id="dishPhotoModal" hidden role="dialog" aria-modal="true" aria-labelledby="dishPhotoTitle">
+ <div class="dish-photo-card">
+  <button class="dish-photo-close" type="button" id="dishPhotoClose" aria-label="Close dish photo">×</button>
+  <h3 id="dishPhotoTitle"></h3>
+  <img id="dishPhotoImage" alt="" referrerpolicy="no-referrer">
+ </div>
+</div>
+
 <script>
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
 document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
@@ -512,6 +532,29 @@ if(galleryTrack&&galleryFilm){
  galleryTrack.querySelectorAll("img").forEach(img=>img.addEventListener("load",measureGallery,{once:true}));
  measureGallery();requestAnimationFrame(animateGallery);
 }
+
+// Tap any existing dish name to view its matching food-photo search image.
+const dishPhotoModal=document.getElementById("dishPhotoModal");
+const dishPhotoTitle=document.getElementById("dishPhotoTitle");
+const dishPhotoImage=document.getElementById("dishPhotoImage");
+const closeDishPhoto=()=>{dishPhotoModal.hidden=true;document.body.style.overflow="";};
+document.querySelectorAll(".dish-list .dish-name").forEach(name=>{
+ name.setAttribute("role","button");name.setAttribute("tabindex","0");
+ const showDishPhoto=()=>{
+  const dish=name.textContent.trim();
+  dishPhotoTitle.textContent=dish;dishPhotoImage.alt=dish;
+  const tags=(dish+" Indian food").toLowerCase().replace(/[^a-z0-9 ]/g," ").trim().replace(/\\s+/g,",");
+  dishPhotoImage.src="https://loremflickr.com/960/720/"+encodeURIComponent(tags);
+  dishPhotoModal.hidden=false;document.body.style.overflow="hidden";
+  document.getElementById("dishPhotoClose").focus();
+ };
+ name.addEventListener("click",showDishPhoto);
+ name.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDishPhoto();}});
+});
+document.getElementById("dishPhotoClose").addEventListener("click",closeDishPhoto);
+dishPhotoModal.addEventListener("click",e=>{if(e.target===dishPhotoModal)closeDishPhoto();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dishPhotoModal.hidden)closeDishPhoto();});
+
 document.getElementById("year").textContent=new Date().getFullYear();
 const cursorGlow=document.createElement("span");cursorGlow.className="cursor-glow";cursorGlow.setAttribute("aria-hidden","true");document.body.appendChild(cursorGlow);window.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){cursorGlow.style.left=e.clientX+"px";cursorGlow.style.top=e.clientY+"px";cursorGlow.classList.add("visible");}});window.addEventListener("pointerdown",()=>cursorGlow.classList.add("is-clicking"));window.addEventListener("pointerup",()=>cursorGlow.classList.remove("is-clicking"));document.addEventListener("mouseleave",()=>cursorGlow.classList.remove("visible"));
 document.querySelector('input[name="mobile"]').addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,10);});
