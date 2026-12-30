@@ -543,9 +543,20 @@ document.querySelectorAll(".dish-list .dish-name").forEach(name=>{
  const showDishPhoto=()=>{
   const dish=name.textContent.trim();
   dishPhotoTitle.textContent=dish;dishPhotoImage.alt=dish;
-  const tags=(dish+" Indian food").toLowerCase().replace(/[^a-z0-9 ]/g," ").trim().replace(/\\s+/g,",");
-  const localDishPhotos={"Poori with Potato Masala":"/images/dishes/poori-potato-masala.jpg"};
-  dishPhotoImage.src=localDishPhotos[dish]||("https://loremflickr.com/960/720/"+encodeURIComponent(tags));
+  // Curated Pexels food photos (free-to-use under the Pexels License).
+  // Match the dish name to the closest real South Indian food photograph.
+  const dishPhotoSources=[
+   {match:/poori|puri|masala puri/i,url:"https://images.pexels.com/photos/31150256/pexels-photo-31150256.jpeg?auto=compress&cs=tinysrgb&w=1400"},
+   {match:/dosa|dosai|roast/i,url:"https://images.pexels.com/photos/12392915/pexels-photo-12392915.jpeg?auto=compress&cs=tinysrgb&w=1400"},
+   {match:/idli|idly|sambar idli/i,url:"https://images.pexels.com/photos/36854501/pexels-photo-36854501.jpeg?auto=compress&cs=tinysrgb&w=1400"},
+   {match:/pongal|vada|medhu|paruppu vadai|keerai vadai/i,url:"https://images.pexels.com/photos/14831540/pexels-photo-14831540.jpeg?auto=compress&cs=tinysrgb&w=1400"},
+   {match:/appam|idiyappam|string hopper/i,url:"https://images.pexels.com/photos/14132109/pexels-photo-14132109.jpeg?auto=compress&cs=tinysrgb&w=1400"},
+   {match:/parotta|parotta|chapati|chapathi|kothu/i,url:"https://images.pexels.com/photos/35539315/pexels-photo-35539315.jpeg?auto=compress&cs=tinysrgb&w=1400"},
+   {match:/meal|lunch|rice|biryani|curry|kuzhambu|sadam|thali|chicken|mutton|fish|veg|non.?veg/i,url:"https://images.pexels.com/photos/9266190/pexels-photo-9266190.jpeg?auto=compress&cs=tinysrgb&w=1400"}
+  ];
+  const matchedDishPhoto=dishPhotoSources.find(item=>item.match.test(dish));
+  dishPhotoImage.onerror=()=>{dishPhotoImage.onerror=null;dishPhotoImage.src="https://images.pexels.com/photos/14831540/pexels-photo-14831540.jpeg?auto=compress&cs=tinysrgb&w=1400";};
+  dishPhotoImage.src=matchedDishPhoto?matchedDishPhoto.url:"https://images.pexels.com/photos/14831540/pexels-photo-14831540.jpeg?auto=compress&cs=tinysrgb&w=1400";
   dishPhotoModal.hidden=false;document.body.style.overflow="hidden";
   document.getElementById("dishPhotoClose").focus();
  };
