@@ -544,7 +544,8 @@ document.querySelectorAll(".dish-list .dish-name").forEach(name=>{
   const dish=name.textContent.trim();
   dishPhotoTitle.textContent=dish;dishPhotoImage.alt=dish;
   const tags=(dish+" Indian food").toLowerCase().replace(/[^a-z0-9 ]/g," ").trim().replace(/\\s+/g,",");
-  dishPhotoImage.src="https://loremflickr.com/960/720/"+encodeURIComponent(tags);
+  const localDishPhotos={"Poori with Potato Masala":"/images/dishes/poori-potato-masala.jpg"};
+  dishPhotoImage.src=localDishPhotos[dish]||("https://loremflickr.com/960/720/"+encodeURIComponent(tags));
   dishPhotoModal.hidden=false;document.body.style.overflow="hidden";
   document.getElementById("dishPhotoClose").focus();
  };
